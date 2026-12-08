@@ -8,6 +8,7 @@ import { personJsonLd } from "@/lib/schema";
 import desk from "@/assets/content/fotografies/07.jpg";
 
 const articles = (await getCollection("articles")).sort((a, b) => a.data.order - b.data.order).slice(0, 4);
+const [main, ...others] = SPECIALTIES;
 const btn =
   "press inline-flex h-12 items-center justify-center gap-2 rounded-md px-5 font-medium";
 ---
@@ -18,8 +19,8 @@ const btn =
   physician
   jsonLd={[personJsonLd(Astro.site!)]}
 >
-  <!-- Hero: an indigo band. Name and contact first; below, the meridian runs through
-       the three specialties (across on desktop, down on mobile). -->
+  <!-- Hero: an indigo band. Name and contact first; below, the meridian runs from
+       acupuncture, the lead specialty, to the internal-medicine topics. -->
   <section aria-labelledby="hero-title" class="relative isolate overflow-hidden bg-indigo-deep text-white">
     <FlowLines class="absolute inset-0 -z-10 h-full w-full opacity-80" bottom />
     <div class="mx-auto max-w-7xl px-5 pt-12 pb-24 lg:px-8 lg:pt-20 lg:pb-36">
@@ -56,23 +57,35 @@ const btn =
         </div>
       </div>
 
-      <ol class="meridian mt-14 grid lg:mt-20 lg:grid-cols-3 lg:gap-10" aria-label="Τομείς εξειδίκευσης">
-        {
-          SPECIALTIES.map((s, i) => (
-            <li class="seg" style={`--i:${i}`}>
-              <span aria-hidden="true" class="acupoint" />
-              <a href={url(s.href)} class="group block rounded-sm">
-                <span class="font-display text-[1.75rem] leading-tight text-white decoration-acupoint decoration-2 underline-offset-[0.28em] group-hover:underline lg:text-[2rem]">
-                  {s.label}
-                </span>
-                <span class="mt-1 block text-white/75">
-                  <span class="lg:hidden">{s.short}</span>
-                  <span class="hidden lg:inline">{s.blurb}</span>
-                </span>
-              </a>
-            </li>
-          ))
-        }
+      <!-- Acupuncture leads; the internal-medicine topics follow as a smaller second point -->
+      <ol class="meridian mt-14 max-w-3xl lg:mt-20" aria-label="Ειδικότητες">
+        <li class="seg" style="--i:0">
+          <span aria-hidden="true" class="acupoint acupoint--main" />
+          <a href={url(main.href)} class="group block rounded-sm">
+            <span class="font-display text-[2.5rem] leading-tight text-white decoration-acupoint decoration-2 underline-offset-[0.22em] group-hover:underline lg:text-[3.25rem]">
+              {main.label}
+            </span>
+            <span class="mt-2 block max-w-2xl text-lg text-white/80">{main.blurb}</span>
+          </a>
+        </li>
+        <li class="seg" style="--i:1">
+          <span aria-hidden="true" class="acupoint acupoint--minor" />
+          <p class="text-white/70">Επίσης, ως Παθολόγος</p>
+          <ul class="mt-1 flex flex-wrap gap-x-8 gap-y-1">
+            {
+              others.map((s) => (
+                <li>
+                  <a
+                    href={url(s.href)}
+                    class="inline-flex min-h-11 items-center font-display text-2xl text-white decoration-acupoint decoration-2 underline-offset-[0.25em] hover:underline"
+                  >
+                    {s.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </li>
       </ol>
     </div>
 
@@ -148,11 +161,11 @@ const btn =
 </BaseLayout>
 
 <style>
-  /* The one authored moment: the meridian draws through the specialties, the points arrive in order.
-     Mobile: it runs down; desktop: across. Each segment runs from its point to the next one. */
+  /* The one authored moment: the meridian draws down from acupuncture to the
+     internal-medicine topics; the points arrive in order. */
   .seg {
     position: relative;
-    padding: 0 0 1.75rem 2.25rem;
+    padding: 0 0 2.25rem 2.5rem;
   }
   .seg:last-child {
     padding-bottom: 0;
@@ -161,56 +174,56 @@ const btn =
     content: "";
     position: absolute;
     left: 0;
-    top: 0.9rem;
-    height: 100%;
+    top: 1.4rem;
+    /* stop at the centre of the next (small) point */
+    bottom: calc(-0.45rem - 6px);
     width: 1.5px;
     background: rgb(255 255 255 / 0.35);
     transform-origin: top;
-    animation: draw-y 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-    animation-delay: calc(0.42s + var(--i) * 0.22s);
+    animation: draw 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(0.42s + var(--i) * 0.25s);
   }
   .seg:last-child::after {
     display: none;
   }
   .acupoint {
     position: absolute;
-    left: -6.5px;
-    top: 0.72rem;
-    width: 14px;
-    height: 14px;
-    border-radius: 999px;
     z-index: 1;
-    background: var(--color-acupoint);
-    box-shadow: 0 0 0 4px var(--color-indigo-deep);
+    border-radius: 999px;
     animation: point 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
-    animation-delay: calc(0.3s + var(--i) * 0.22s);
+    animation-delay: calc(0.3s + var(--i) * 0.25s);
+  }
+  .acupoint--main {
+    left: -9.25px;
+    top: 1.05rem;
+    width: 20px;
+    height: 20px;
+    background: var(--color-acupoint);
+    box-shadow:
+      0 0 0 5px var(--color-indigo-deep),
+      0 0 0 6px rgb(184 134 43 / 0.45);
+  }
+  .acupoint--minor {
+    left: -5.25px;
+    top: 0.45rem;
+    width: 12px;
+    height: 12px;
+    background: var(--color-indigo-deep);
+    box-shadow:
+      inset 0 0 0 2px var(--color-acupoint),
+      0 0 0 4px var(--color-indigo-deep);
   }
   @media (min-width: 64rem) {
-    .seg,
-    .seg:last-child {
-      padding: 2.5rem 0 0;
-    }
     .seg::after {
-      top: 6.25px;
-      left: 0.5rem;
-      height: 1.5px;
-      width: calc(100% + 2.5rem);
-      transform-origin: left;
-      animation-name: draw-x;
+      top: 1.8rem;
     }
-    .acupoint {
-      left: 0;
-      top: 0;
+    .acupoint--main {
+      top: 1.45rem;
     }
   }
-  @keyframes draw-y {
+  @keyframes draw {
     from {
       transform: scaleY(0);
-    }
-  }
-  @keyframes draw-x {
-    from {
-      transform: scaleX(0);
     }
   }
   @keyframes point {
