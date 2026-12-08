@@ -2,6 +2,7 @@
 import "@/styles/global.css";
 import type { ImageMetadata } from "astro";
 import { getImage } from "astro:assets";
+import { ClientRouter } from "astro:transitions";
 import SiteHeader from "@/components/SiteHeader.astro";
 import Footer from "@/components/Footer.astro";
 import FontPreload from "@/components/FontPreload.astro";
@@ -61,6 +62,7 @@ const ld = [...(physician ? [physicianJsonLd(Astro.site!, ogUrl)] : []), ...json
       <script type="application/ld+json" set:html={JSON.stringify(obj)} />
     ))}
     <slot name="head" />
+    <ClientRouter />
   </head>
   <body class="flex min-h-dvh flex-col">
     <a href="#main" class="sr-only z-[60] rounded bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3">

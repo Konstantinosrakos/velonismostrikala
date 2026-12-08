@@ -50,25 +50,28 @@ const overlay = "group absolute inset-0 flex items-center justify-center bg-ink/
 </div>
 
 <script>
-  document.querySelectorAll<HTMLElement>("[data-yt-facade]").forEach((root) => {
-    const button = root.querySelector<HTMLButtonElement>("[data-yt-play]");
-    if (!button) return;
-    root.querySelector("[data-yt-nojs]")?.remove();
-    button.hidden = false;
-    button.addEventListener(
-      "click",
-      () => {
-        const iframe = document.createElement("iframe");
-        iframe.src = button.dataset.src!;
-        iframe.title = button.dataset.title!;
-        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-        iframe.referrerPolicy = "strict-origin-when-cross-origin";
-        iframe.allowFullscreen = true;
-        iframe.className = "absolute inset-0 h-full w-full border-0";
-        root.replaceChildren(iframe);
-        iframe.focus();
-      },
-      { once: true },
-    );
+  // runs after every page load, including client-side navigation
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll<HTMLElement>("[data-yt-facade]").forEach((root) => {
+      const button = root.querySelector<HTMLButtonElement>("[data-yt-play]");
+      if (!button) return;
+      root.querySelector("[data-yt-nojs]")?.remove();
+      button.hidden = false;
+      button.addEventListener(
+        "click",
+        () => {
+          const iframe = document.createElement("iframe");
+          iframe.src = button.dataset.src!;
+          iframe.title = button.dataset.title!;
+          iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+          iframe.referrerPolicy = "strict-origin-when-cross-origin";
+          iframe.allowFullscreen = true;
+          iframe.className = "absolute inset-0 h-full w-full border-0";
+          root.replaceChildren(iframe);
+          iframe.focus();
+        },
+        { once: true },
+      );
+    });
   });
 </script>

@@ -57,29 +57,65 @@ const items = Astro.props.headings.filter((h) => h.depth === 2);
 </style>
 
 <script>
-  const nav = document.querySelector(".meridian-toc");
-  if (nav && "IntersectionObserver" in window) {
+  // Scroll-spy: the current section is the last heading that has passed the top of the screen
+  // (just below the sticky header). A clicked link wins until its scroll finishes, so short
+  // sections near the end, which can't reach the top, still light up when chosen.
+  // Set up after every page load, including client-side navigation; torn down before the next swap.
+  document.addEventListener("astro:page-load", () => {
+    const nav = document.querySelector(".meridian-toc");
+    if (!nav) return;
     const links = [...nav.querySelectorAll<HTMLAnchorElement>("a[href^='#']")];
-    const byId = new Map(links.map((a) => [decodeURIComponent(a.hash.slice(1)), a.parentElement!]));
-    const targets = [...byId.keys()].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
-    const visible = new Set<string>();
-    const update = () => {
-      const first = targets.find((t) => visible.has(t.id)) ?? null;
-      if (!first) return;
-      byId.forEach((li, id) => {
-        li.classList.toggle("is-current", id === first.id);
-        const a = li.querySelector("a");
-        if (id === first.id) a?.setAttribute("aria-current", "location");
-        else a?.removeAttribute("aria-current");
+    const items = links
+      .map((a) => ({ a, li: a.parentElement!, target: document.getElementById(decodeURIComponent(a.hash.slice(1))) }))
+      .filter((i): i is typeof i & { target: HTMLElement } => !!i.target);
+    if (!items.length) return;
+
+    const setCurrent = (cur: (typeof items)[number] | undefined) => {
+      items.forEach((i) => {
+        const on = i === cur;
+        i.li.classList.toggle("is-current", on);
+        if (on) i.a.setAttribute("aria-current", "location");
+        else i.a.removeAttribute("aria-current");
       });
     };
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => (e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id)));
-        update();
-      },
-      { rootMargin: "-15% 0px -70% 0px" },
+
+    let locked = false;
+    const fromScroll = () => {
+      if (locked) return;
+      const line = parseFloat(getComputedStyle(items[0].target).scrollMarginTop) + 24;
+      const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom) return setCurrent(items[items.length - 1]);
+      setCurrent(items.findLast((i) => i.target.getBoundingClientRect().top <= line));
+    };
+
+    const off = new AbortController();
+    const opts = { passive: true, signal: off.signal };
+    let frame = 0;
+    addEventListener("scroll", () => (frame ||= requestAnimationFrame(() => ((frame = 0), fromScroll()))), opts);
+    addEventListener("resize", fromScroll, opts);
+
+    const unlock = () => ((locked = false), fromScroll());
+    let timer = 0;
+    links.forEach((a) =>
+      a.addEventListener(
+        "click",
+        () => {
+          setCurrent(items.find((i) => i.a === a));
+          locked = true;
+          clearTimeout(timer);
+          // release once the smooth scroll ends; the timer covers browsers without scrollend
+          // and clicks that don't scroll at all
+          addEventListener("scrollend", () => (clearTimeout(timer), unlock()), { once: true, signal: off.signal });
+          timer = window.setTimeout(unlock, 1200);
+        },
+        { signal: off.signal },
+      ),
     );
-    targets.forEach((t) => io.observe(t));
-  }
+
+    const fromHash = items.find((i) => i.target.id === decodeURIComponent(location.hash.slice(1)));
+    if (fromHash) setCurrent(fromHash);
+    else fromScroll();
+
+    document.addEventListener("astro:before-swap", () => (off.abort(), clearTimeout(timer)), { once: true });
+  });
 </script>

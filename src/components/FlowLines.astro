@@ -12,8 +12,10 @@ interface Props {
   flip?: boolean;
   /** Pin the curves to the bottom edge, for short, wide surfaces. */
   bottom?: boolean;
+  /** Skip the draw-in, for surfaces seen on every page. */
+  still?: boolean;
 }
-const { class: className, lines = 7, flip = false, bottom = false } = Astro.props;
+const { class: className, lines = 7, flip = false, bottom = false, still = false } = Astro.props;
 
 type P = [number, number];
 const curve = (k: number) => {
@@ -47,7 +49,7 @@ const points = [
 <svg
   aria-hidden="true"
   focusable="false"
-  class:list={["flow-lines pointer-events-none", className]}
+  class:list={["flow-lines pointer-events-none", { "flow-lines--still": still }, className]}
   viewBox="0 0 1440 800"
   preserveAspectRatio={bottom ? "xMidYMax slice" : "xMidYMid slice"}
 >
@@ -92,6 +94,10 @@ const points = [
       opacity: 0;
       transform: scale(0.4);
     }
+  }
+  .flow-lines--still path,
+  .flow-lines--still circle {
+    animation: none;
   }
   @media (prefers-reduced-motion: reduce) {
     .flow-lines path,

@@ -49,28 +49,31 @@ const btn = "press inline-flex min-h-11 items-center justify-center gap-2 rounde
 </div>
 
 <script>
-  document.querySelectorAll<HTMLElement>("[data-map-facade]").forEach((root) => {
-    const button = root.querySelector<HTMLButtonElement>("[data-map-load]");
-    const frame = root.querySelector<HTMLElement>("[data-map-frame]");
-    if (!button || !frame) return;
-    root.querySelector("[data-map-nojs]")?.remove();
-    button.hidden = false;
-    button.addEventListener(
-      "click",
-      () => {
-        const iframe = document.createElement("iframe");
-        iframe.src = button.dataset.src!;
-        iframe.title = button.dataset.title!;
-        iframe.loading = "lazy";
-        iframe.referrerPolicy = "no-referrer-when-downgrade";
-        iframe.allowFullscreen = true;
-        iframe.className = "absolute inset-0 h-full w-full border-0";
-        frame.replaceChildren(iframe);
-        root.querySelector("[data-map-note]")?.remove();
-        button.remove();
-        iframe.focus();
-      },
-      { once: true },
-    );
+  // runs after every page load, including client-side navigation
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll<HTMLElement>("[data-map-facade]").forEach((root) => {
+      const button = root.querySelector<HTMLButtonElement>("[data-map-load]");
+      const frame = root.querySelector<HTMLElement>("[data-map-frame]");
+      if (!button || !frame) return;
+      root.querySelector("[data-map-nojs]")?.remove();
+      button.hidden = false;
+      button.addEventListener(
+        "click",
+        () => {
+          const iframe = document.createElement("iframe");
+          iframe.src = button.dataset.src!;
+          iframe.title = button.dataset.title!;
+          iframe.loading = "lazy";
+          iframe.referrerPolicy = "no-referrer-when-downgrade";
+          iframe.allowFullscreen = true;
+          iframe.className = "absolute inset-0 h-full w-full border-0";
+          frame.replaceChildren(iframe);
+          root.querySelector("[data-map-note]")?.remove();
+          button.remove();
+          iframe.focus();
+        },
+        { once: true },
+      );
+    });
   });
 </script>
