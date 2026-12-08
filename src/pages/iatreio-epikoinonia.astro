@@ -29,20 +29,32 @@ const link = "inline-flex min-h-11 items-center text-lg text-indigo-deep underli
 
   <div class="mx-auto grid max-w-page gap-12 px-5 pt-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 lg:px-8">
     <section aria-labelledby="stoixeia">
-      <h2 id="stoixeia" class="font-display text-3xl text-ink">Στοιχεία επικοινωνίας</h2>
+      <h2 id="stoixeia" class="font-display text-3xl text-ink">
+        Στοιχεία επικοινωνίας
+      </h2>
       <address class="mt-6 not-italic">
         <dl class="divide-y divide-mist border-y border-mist">
           <div class="py-4">
             <dt class="text-sm text-ink-muted">Διεύθυνση</dt>
-            <dd class="mt-1 text-lg">{CLINIC.street}, {CLINIC.city}&nbsp;{CLINIC.postalCode}</dd>
+            <dd class="mt-1 text-lg">
+              {CLINIC.street}, {CLINIC.city}&nbsp;{CLINIC.postalCode}
+            </dd>
           </div>
           <div class="py-3">
             <dt class="text-sm text-ink-muted">Τηλέφωνο ιατρείου</dt>
-            <dd><a href={CLINIC.phoneHref} class={link}>{nb(CLINIC.phone)}</a></dd>
+            <dd>
+              <a href={CLINIC.phoneHref} class={link}>
+                {nb(CLINIC.phone)}
+              </a>
+            </dd>
           </div>
           <div class="py-3">
             <dt class="text-sm text-ink-muted">Κινητό</dt>
-            <dd><a href={CLINIC.mobileHref} class={link}>{nb(CLINIC.mobile)}</a></dd>
+            <dd>
+              <a href={CLINIC.mobileHref} class={link}>
+                {nb(CLINIC.mobile)}
+              </a>
+            </dd>
           </div>
           <div class="py-4">
             <dt class="text-sm text-ink-muted">Fax</dt>
@@ -50,7 +62,11 @@ const link = "inline-flex min-h-11 items-center text-lg text-indigo-deep underli
           </div>
           <div class="py-3">
             <dt class="text-sm text-ink-muted">Email</dt>
-            <dd><a href={`mailto:${CLINIC.email}`} class:list={[link, "break-all"]}>{CLINIC.email}</a></dd>
+            <dd>
+              <a href={`mailto:${CLINIC.email}`} class:list={[link, "break-all"]}>
+                {CLINIC.email}
+              </a>
+            </dd>
           </div>
         </dl>
       </address>
@@ -63,18 +79,22 @@ const link = "inline-flex min-h-11 items-center text-lg text-indigo-deep underli
         <a
           href={CLINIC.phoneHref}
           class="inline-flex h-12 items-center rounded-md bg-indigo px-6 font-medium text-white press hover:bg-indigo-deep"
-          >Κλήση στο {nb(CLINIC.phone)}</a
         >
+          Κλήση στο {nb(CLINIC.phone)}
+        </a>
         <a
           href={url("/fotografies/")}
           class="inline-flex h-12 items-center rounded-md border border-indigo px-6 font-medium text-indigo-deep press hover:bg-mist-soft"
-          >Φωτογραφίες του ιατρείου</a
         >
+          Φωτογραφίες του ιατρείου
+        </a>
       </div>
     </section>
 
     <section aria-labelledby="xartis">
-      <h2 id="xartis" class="font-display text-3xl text-ink">Πώς θα έρθετε</h2>
+      <h2 id="xartis" class="font-display text-3xl text-ink">
+        Πώς θα έρθετε
+      </h2>
       <p class="mt-4 mb-6 max-w-prose text-ink-muted">
         {CLINIC.street}, {CLINIC.city}&nbsp;{CLINIC.postalCode}. Πατήστε «Οδηγίες» για διαδρομή από το σημείο όπου βρίσκεστε.
       </p>

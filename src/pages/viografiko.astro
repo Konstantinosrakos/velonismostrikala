@@ -85,8 +85,20 @@ const person = {
   ...personJsonLd(site),
   image: new URL(photoLd.src, site).href,
   birthPlace: { "@type": "Place", name: "Τρίκαλα" },
-  hasCredential: { "@type": "EducationalOccupationalCredential", credentialCategory: "Τίτλος Ειδικότητας Παθολόγου", dateCreated: "1999-12-16" },
-  knowsAbout: ["Παθολογία", "Βελονισμός", "Ωτοβελονισμός", "Παραδοσιακή Κινεζική Ιατρική", "Αρτηριακή υπέρταση", "Παχυσαρκία", "Οστεοπόρωση"],
+  hasCredential: {
+    "@type": "EducationalOccupationalCredential",
+    credentialCategory: "Τίτλος Ειδικότητας Παθολόγου",
+    dateCreated: "1999-12-16",
+  },
+  knowsAbout: [
+    "Παθολογία",
+    "Βελονισμός",
+    "Ωτοβελονισμός",
+    "Παραδοσιακή Κινεζική Ιατρική",
+    "Αρτηριακή υπέρταση",
+    "Παχυσαρκία",
+    "Οστεοπόρωση",
+  ],
   memberOf: memberships.map((name) => ({ "@type": "Organization", name })),
 };
 ---
@@ -119,7 +131,9 @@ const person = {
           loading="eager"
         />
         <figcaption class="mt-4">
-          <span class="block font-display text-xl text-ink">{DOCTOR.honorific} {DOCTOR.name}</span>
+          <span class="block font-display text-xl text-ink">
+            {DOCTOR.honorific} {DOCTOR.name}
+          </span>
           <span class="mt-1 block text-ink-muted">{DOCTOR.specialty}</span>
         </figcaption>
       </figure>
@@ -127,42 +141,57 @@ const person = {
 
     <div class="min-w-0">
       <section aria-labelledby="poreia">
-        <h2 id="poreia" class="font-display text-4xl text-ink">Σπουδές και πορεία</h2>
+        <h2 id="poreia" class="font-display text-4xl text-ink">
+          Σπουδές και πορεία
+        </h2>
         <ol class="timeline relative mt-10 max-w-3xl">
-          {
-            steps.map((s) => (
-              <li class="relative grid pb-10 pl-9 last:pb-0 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-x-8 sm:pl-0">
-                <span aria-hidden="true" class:list={["point", s.years ? "is-dated" : "is-undated"]} />
-                <p class="pt-0.5 font-medium text-indigo-deep tabular-nums sm:text-right">{s.years ?? ""}</p>
-                <div class="sm:col-start-2">
-                  <h3 class="font-display text-2xl leading-snug text-ink">{s.title}</h3>
-                  <p class="mt-2 max-w-[65ch] text-ink-muted text-pretty">{s.text}</p>
-                  {s.link && (
-                    <a href={url(s.link.href)} class="mt-2 inline-flex min-h-11 items-center font-medium text-indigo-deep underline underline-offset-4 hover:decoration-2">
-                      {s.link.label}
-                    </a>
-                  )}
-                </div>
-              </li>
-            ))
-          }
+          {steps.map((s) => (
+            <li class="relative grid pb-10 pl-9 last:pb-0 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-x-8 sm:pl-0">
+              <span aria-hidden="true" class:list={["point", s.years ? "is-dated" : "is-undated"]} />
+              <p class="pt-0.5 font-medium text-indigo-deep tabular-nums sm:text-right">{s.years ?? ""}</p>
+              <div class="sm:col-start-2">
+                <h3 class="font-display text-2xl leading-snug text-ink">{s.title}</h3>
+                <p class="mt-2 max-w-[65ch] text-ink-muted text-pretty">{s.text}</p>
+                {s.link && (
+                  <a
+                    href={url(s.link.href)}
+                    class="mt-2 inline-flex min-h-11 items-center font-medium text-indigo-deep underline underline-offset-4 hover:decoration-2"
+                  >
+                    {s.link.label}
+                  </a>
+                )}
+              </div>
+            </li>
+          ))}
         </ol>
       </section>
 
       <section aria-labelledby="endiaferonta" class="mt-20 max-w-3xl">
-        <h2 id="endiaferonta" class="font-display text-4xl text-ink">Επιστημονική δραστηριότητα</h2>
+        <h2 id="endiaferonta" class="font-display text-4xl text-ink">
+          Επιστημονική δραστηριότητα
+        </h2>
         <p class="mt-5 text-lg text-pretty">
           Έχει συμμετάσχει σε πολλά συνέδρια και επιστημονικές εργασίες. Από τις επιστημονικές δραστηριότητες του ιατρού, πέραν του
-          βελονισμού, επισημαίνεται κυρίως η ενασχόλησή του με την <a href={url("/paxysarkia/")} class="text-indigo-deep underline underline-offset-4 hover:decoration-2"
-            >Παχυσαρκία–Διατροφή</a
-          >, την <a href={url("/arteriaki-ypertasi/")} class="text-indigo-deep underline underline-offset-4 hover:decoration-2">Αρτηριακή Υπέρταση</a> και την Οστεοπόρωση.
+          βελονισμού, επισημαίνεται κυρίως η ενασχόλησή του με την{" "}
+          <a href={url("/paxysarkia/")} class="text-indigo-deep underline underline-offset-4 hover:decoration-2">
+            Παχυσαρκία–Διατροφή
+          </a>
+          , την{" "}
+          <a href={url("/arteriaki-ypertasi/")} class="text-indigo-deep underline underline-offset-4 hover:decoration-2">
+            Αρτηριακή Υπέρταση
+          </a>{" "}
+          και την Οστεοπόρωση.
         </p>
       </section>
 
       <section aria-labelledby="melos" class="mt-16 max-w-3xl">
-        <h2 id="melos" class="font-display text-4xl text-ink">Είναι μέλος</h2>
+        <h2 id="melos" class="font-display text-4xl text-ink">
+          Είναι μέλος
+        </h2>
         <ul class="mt-6 divide-y divide-mist border-y border-mist">
-          {memberships.map((m) => <li class="py-3 text-lg">{m}</li>)}
+          {memberships.map((m) => (
+            <li class="py-3 text-lg">{m}</li>
+          ))}
         </ul>
       </section>
     </div>

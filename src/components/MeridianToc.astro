@@ -7,25 +7,23 @@ interface Props {
 const items = Astro.props.headings.filter((h) => h.depth === 2);
 ---
 
-{
-  items.length > 2 && (
-    <nav aria-labelledby="toc-title" class="meridian-toc">
-      <p id="toc-title" class="mb-3 text-sm text-ink-muted">
-        Σε αυτή τη σελίδα
-      </p>
-      <ol class="relative ml-2 border-l border-indigo/60">
-        {items.map((h) => (
-          <li class="relative">
-            <span aria-hidden="true" class="point" />
-            <a href={`#${h.slug}`} class="block py-1.5 pl-5 text-[0.95rem] leading-snug text-ink-muted hover:text-ink">
-              {h.text}
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
-  )
-}
+{items.length > 2 && (
+  <nav aria-labelledby="toc-title" class="meridian-toc">
+    <p id="toc-title" class="mb-3 text-sm text-ink-muted">
+      Σε αυτή τη σελίδα
+    </p>
+    <ol class="relative ml-2 border-l border-indigo/60">
+      {items.map((h) => (
+        <li class="relative">
+          <span aria-hidden="true" class="point" />
+          <a href={`#${h.slug}`} class="block py-1.5 pl-5 text-[0.95rem] leading-snug text-ink-muted hover:text-ink">
+            {h.text}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}
 
 <style>
   .point {

@@ -21,25 +21,33 @@ const { title, lead, trail = [] } = Astro.props;
 
 <!-- The home hero's indigo band, shorter: flow lines low on the right, a curved foot into the page -->
 <div class="relative isolate overflow-hidden bg-indigo-deep text-white">
-  <FlowLines class="absolute inset-0 -z-10 h-full w-full opacity-70 [mask-image:linear-gradient(to_right,rgb(0_0_0/0.2),#000_70%)]" lines={5} bottom />
+  <FlowLines
+    class="absolute inset-0 -z-10 h-full w-full opacity-70 [mask-image:linear-gradient(to_right,rgb(0_0_0/0.2),#000_70%)]"
+    lines={5}
+    bottom
+  />
   <div class="mx-auto max-w-page px-5 pt-8 pb-16 lg:px-8 lg:pt-12 lg:pb-24">
     <Breadcrumb>
       <BreadcrumbList className="text-sm text-white/70">
-        <BreadcrumbItem><BreadcrumbLink href={url("/")} className="hover:text-white">Αρχική</BreadcrumbLink></BreadcrumbItem>
-        {
-          trail.map((t) => (
-            <Fragment>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbLink href={url(t.path)} className="hover:text-white">
-                  {t.name}
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-            </Fragment>
-          ))
-        }
+        <BreadcrumbItem>
+          <BreadcrumbLink href={url("/")} className="hover:text-white">
+            Αρχική
+          </BreadcrumbLink>
+        </BreadcrumbItem>
+        {trail.map((t) => (
+          <Fragment>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href={url(t.path)} className="hover:text-white">
+                {t.name}
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+          </Fragment>
+        ))}
         <BreadcrumbSeparator />
-        <BreadcrumbItem><BreadcrumbPage className="text-white">{title}</BreadcrumbPage></BreadcrumbItem>
+        <BreadcrumbItem>
+          <BreadcrumbPage className="text-white">{title}</BreadcrumbPage>
+        </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
     <h1 class="mt-6 max-w-4xl font-display text-display text-white">{title}</h1>

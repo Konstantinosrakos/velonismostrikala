@@ -16,20 +16,18 @@ const { updated, reviewed } = Astro.props;
     <p>
       Συντάκτης:{" "}
       <a class="font-medium text-indigo-deep underline-offset-4 hover:underline" href={url("/viografiko/")}>
-        {DOCTOR.honorific} {DOCTOR.name}</a
-      >
+        {DOCTOR.honorific} {DOCTOR.name}
+      </a>
     </p>
     <p class="text-ink-muted">{DOCTOR.specialty}, μετεκπαίδευση στον ιατρικό και κινεζικό βελονισμό.</p>
     <p class="mt-2 text-sm text-ink-muted">
       Τελευταία ενημέρωση: <time datetime={updated.toISOString().slice(0, 10)}>{dateFmt.format(updated)}</time>
-      {
-        reviewed && (
-          <>
-            {" "}
-            · Ιατρικός έλεγχος: <time datetime={reviewed.toISOString().slice(0, 10)}>{dateFmt.format(reviewed)}</time>
-          </>
-        )
-      }
+      {reviewed && (
+        <>
+          {" "}
+          · Ιατρικός έλεγχος: <time datetime={reviewed.toISOString().slice(0, 10)}>{dateFmt.format(reviewed)}</time>
+        </>
+      )}
     </p>
   </div>
 </aside>

@@ -36,10 +36,12 @@ const points = [
   { k: 2, t: 0.55 },
   { k: 4, t: 0.9 },
   { k: 6, t: 0.25 },
-].filter((p) => p.k < lines).map(({ k, t }, i) => {
-  const c = paths[k];
-  return { at: bez(c.p0, c.c1, c.c2, c.p1, t), i };
-});
+]
+  .filter((p) => p.k < lines)
+  .map(({ k, t }, i) => {
+    const c = paths[k];
+    return { at: bez(c.p0, c.c1, c.c2, c.p1, t), i };
+  });
 ---
 
 <svg
@@ -50,20 +52,20 @@ const points = [
   preserveAspectRatio={bottom ? "xMidYMax slice" : "xMidYMid slice"}
 >
   <g transform={flip ? "translate(1440 0) scale(-1 1)" : undefined}>
-    {
-      paths.map((p, k) => (
-        <path
-          d={p.d}
-          pathLength="1"
-          fill="none"
-          stroke="var(--color-acupoint)"
-          stroke-width="1.2"
-          vector-effect="non-scaling-stroke"
-          style={`--k:${k}; opacity:${(0.5 - k * 0.045).toFixed(2)}`}
-        />
-      ))
-    }
-    {points.map((p) => <circle cx={p.at[0]} cy={p.at[1]} r="5" fill="var(--color-acupoint)" style={`--k:${p.i}`} />)}
+    {paths.map((p, k) => (
+      <path
+        d={p.d}
+        pathLength="1"
+        fill="none"
+        stroke="var(--color-acupoint)"
+        stroke-width="1.2"
+        vector-effect="non-scaling-stroke"
+        style={`--k:${k}; opacity:${(0.5 - k * 0.045).toFixed(2)}`}
+      />
+    ))}
+    {points.map((p) => (
+      <circle cx={p.at[0]} cy={p.at[1]} r="5" fill="var(--color-acupoint)" style={`--k:${p.i}`} />
+    ))}
   </g>
 </svg>
 

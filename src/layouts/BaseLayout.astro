@@ -57,15 +57,15 @@ const ld = [...(physician ? [physicianJsonLd(Astro.site!, ogUrl)] : []), ...json
     <meta property="og:image:alt" content={`${DOCTOR.honorific} ${DOCTOR.name}`} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    {ld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+    {ld.map((obj) => (
+      <script type="application/ld+json" set:html={JSON.stringify(obj)} />
+    ))}
     <slot name="head" />
   </head>
   <body class="flex min-h-dvh flex-col">
-    <a
-      href="#main"
-      class="sr-only z-[60] rounded bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-      >Μετάβαση στο περιεχόμενο</a
-    >
+    <a href="#main" class="sr-only z-[60] rounded bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+      Μετάβαση στο περιεχόμενο
+    </a>
     <SiteHeader />
     <main id="main" class="flex-1">
       <slot />

@@ -21,7 +21,11 @@ export default function DesktopNav({ primary, more, dividerAfter }: { primary: L
       <NavigationMenuList className="gap-0.5">
         {primary.map((l, i) => (
           <NavigationMenuItem key={l.href} className={i === dividerAfter ? "ml-2 border-l border-mist pl-2" : undefined}>
-            <NavigationMenuLink href={l.href} aria-current={l.current ? "page" : undefined} className={`${item} ${l.current ? current : ""}`}>
+            <NavigationMenuLink
+              href={l.href}
+              aria-current={l.current ? "page" : undefined}
+              className={`${item} ${l.current ? current : ""}`}
+            >
               {l.label}
             </NavigationMenuLink>
           </NavigationMenuItem>

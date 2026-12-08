@@ -74,7 +74,11 @@ export default function Gallery({ photos, thumbSizes = "(min-width: 1024px) 30vw
     <>
       <div className="space-y-14">
         {groups.map((g) => (
-          <section key={g.caption + g.items[0].index} aria-labelledby={`room-${g.items[0].index}`} className="grid gap-6 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-10">
+          <section
+            key={g.caption + g.items[0].index}
+            aria-labelledby={`room-${g.items[0].index}`}
+            className="grid gap-6 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-10"
+          >
             <h2 id={`room-${g.items[0].index}`} className="font-display text-3xl text-ink">
               {g.caption}
             </h2>

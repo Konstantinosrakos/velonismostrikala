@@ -12,8 +12,7 @@ const { class: className = "" } = Astro.props;
 
 const address = `${CLINIC.street}, ${CLINIC.city} ${CLINIC.postalCode}`;
 const embedSrc = `https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`;
-const btn =
-  "press inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 font-medium";
+const btn = "press inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 font-medium";
 ---
 
 <div class:list={["map-facade overflow-hidden rounded-lg border border-mist bg-white", className]} data-map-facade>
@@ -37,22 +36,15 @@ const btn =
     >
       Εμφάνιση χάρτη
     </button>
-    <a
-      href={CLINIC.mapsUrl}
-      target="_blank"
-      rel="noopener"
-      data-map-nojs
-      class:list={[btn, "bg-indigo text-white hover:bg-indigo-deep"]}
-      >Εμφάνιση χάρτη<span class="sr-only"> (ανοίγει το Google Maps σε νέα καρτέλα)</span></a
-    >
-    <a
-      href={CLINIC.mapsUrl}
-      target="_blank"
-      rel="noopener"
-      class:list={[btn, "border border-indigo text-indigo-deep hover:bg-mist-soft"]}
-      >Οδηγίες<span class="sr-only"> μετάβασης στο Google Maps (νέα καρτέλα)</span></a
-    >
-    <p class="w-full text-sm text-ink-muted" data-map-note>Ο διαδραστικός χάρτης φορτώνεται από την Google μόνο αν τον ζητήσετε.</p>
+    <a href={CLINIC.mapsUrl} target="_blank" rel="noopener" data-map-nojs class:list={[btn, "bg-indigo text-white hover:bg-indigo-deep"]}>
+      Εμφάνιση χάρτη<span class="sr-only"> (ανοίγει το Google Maps σε νέα καρτέλα)</span>
+    </a>
+    <a href={CLINIC.mapsUrl} target="_blank" rel="noopener" class:list={[btn, "border border-indigo text-indigo-deep hover:bg-mist-soft"]}>
+      Οδηγίες<span class="sr-only"> μετάβασης στο Google Maps (νέα καρτέλα)</span>
+    </a>
+    <p class="w-full text-sm text-ink-muted" data-map-note>
+      Ο διαδραστικός χάρτης φορτώνεται από την Google μόνο αν τον ζητήσετε.
+    </p>
   </div>
 </div>
 

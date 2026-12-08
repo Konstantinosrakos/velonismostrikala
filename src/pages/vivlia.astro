@@ -116,62 +116,60 @@ const bookLd = await Promise.all(
   />
 
   <ol class="mx-auto max-w-page space-y-8 px-5 pt-12 lg:px-8">
-    {
-      books.map((b, i) => (
-        <li id={b.id}>
-          <Card className="gap-0 border border-mist py-0 text-base ring-0">
-            <CardContent className="grid gap-8 p-6 md:grid-cols-[13rem_minmax(0,1fr)] md:p-8 lg:gap-12">
-              <Image
-                src={b.cover}
-                alt={b.coverAlt}
-                widths={[b.cover.width > 416 ? 416 : b.cover.width, 208].filter((w, j, a) => a.indexOf(w) === j)}
-                sizes="208px"
-                class="h-auto w-[160px] self-start rounded-sm border border-mist md:w-[208px]"
-                loading={i === 0 ? "eager" : "lazy"}
-              />
-              <div class="min-w-0">
-                <h2 class="font-display text-3xl leading-tight text-ink lg:text-4xl">«{b.title}»</h2>
-                <dl class="mt-4 flex flex-wrap gap-x-8 gap-y-1 text-base">
-                  <div class="flex gap-2">
-                    <dt class="text-ink-muted">Έκδοση:</dt>
-                    <dd class="tabular-nums">{b.year}</dd>
-                  </div>
-                  <div class="flex gap-2">
-                    <dt class="text-ink-muted">Εκδότης:</dt>
-                    <dd>{b.publisher}</dd>
-                  </div>
-                </dl>
-                <div class="mt-6 max-w-[68ch] space-y-4 text-[1.0625rem] text-pretty">
-                  {b.text.map((t) => (
-                    <p>{t}</p>
-                  ))}
+    {books.map((b, i) => (
+      <li id={b.id}>
+        <Card className="gap-0 border border-mist py-0 text-base ring-0">
+          <CardContent className="grid gap-8 p-6 md:grid-cols-[13rem_minmax(0,1fr)] md:p-8 lg:gap-12">
+            <Image
+              src={b.cover}
+              alt={b.coverAlt}
+              widths={[b.cover.width > 416 ? 416 : b.cover.width, 208].filter((w, j, a) => a.indexOf(w) === j)}
+              sizes="208px"
+              class="h-auto w-[160px] self-start rounded-sm border border-mist md:w-[208px]"
+              loading={i === 0 ? "eager" : "lazy"}
+            />
+            <div class="min-w-0">
+              <h2 class="font-display text-3xl leading-tight text-ink lg:text-4xl">«{b.title}»</h2>
+              <dl class="mt-4 flex flex-wrap gap-x-8 gap-y-1 text-base">
+                <div class="flex gap-2">
+                  <dt class="text-ink-muted">Έκδοση:</dt>
+                  <dd class="tabular-nums">{b.year}</dd>
                 </div>
-                <div class="mt-6 border-t border-mist pt-5">
-                  <p class="text-sm text-ink-muted">Βρείτε το βιβλίο online</p>
-                  <ul class="mt-1">
-                    {b.buy.map((l) => (
-                      <li>
-                        <a
-                          href={l.href}
-                          target="_blank"
-                          rel="noopener"
-                          class="inline-flex min-h-11 items-center font-medium text-indigo-deep underline underline-offset-4 hover:decoration-2"
-                        >
-                          {l.label}
-                          <span class="sr-only"> (νέα καρτέλα)</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+                <div class="flex gap-2">
+                  <dt class="text-ink-muted">Εκδότης:</dt>
+                  <dd>{b.publisher}</dd>
                 </div>
-                <div class="mt-5">
-                  <FlipsnackFacade src={b.flipsnack} title={b.title} />
-                </div>
+              </dl>
+              <div class="mt-6 max-w-[68ch] space-y-4 text-[1.0625rem] text-pretty">
+                {b.text.map((t) => (
+                  <p>{t}</p>
+                ))}
               </div>
-            </CardContent>
-          </Card>
-        </li>
-      ))
-    }
+              <div class="mt-6 border-t border-mist pt-5">
+                <p class="text-sm text-ink-muted">Βρείτε το βιβλίο online</p>
+                <ul class="mt-1">
+                  {b.buy.map((l) => (
+                    <li>
+                      <a
+                        href={l.href}
+                        target="_blank"
+                        rel="noopener"
+                        class="inline-flex min-h-11 items-center font-medium text-indigo-deep underline underline-offset-4 hover:decoration-2"
+                      >
+                        {l.label}
+                        <span class="sr-only"> (νέα καρτέλα)</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="mt-5">
+                <FlipsnackFacade src={b.flipsnack} title={b.title} />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </li>
+    ))}
   </ol>
 </BaseLayout>

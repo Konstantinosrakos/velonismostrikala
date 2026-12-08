@@ -47,11 +47,21 @@ const MAP = {
   "blog-page_8220.html": ["raw", "vivlia"],
   "blog-page_6372.html": ["raw", "syndesmoi"],
 };
-const ROUTE = { hub: (s) => `/${s}/`, article: (s) => `/arthra/${s}/`, raw: (s) => (s === "pliris-viografiko" ? "/viografiko/" : `/${s}/`) };
+const ROUTE = {
+  hub: (s) => `/${s}/`,
+  article: (s) => `/arthra/${s}/`,
+  raw: (s) => (s === "pliris-viografiko" ? "/viografiko/" : `/${s}/`),
+};
 
 // Summaries from the old "Άρθρα" index page become descriptions + ordering.
 const entries = Object.fromEntries(
-  feed.feed.entry.map((e) => [e.link.find((l) => l.rel === "alternate").href.split("/").pop(), e]),
+  feed.feed.entry.map((e) => [
+    e.link
+      .find((l) => l.rel === "alternate")
+      .href.split("/")
+      .pop(),
+    e,
+  ]),
 );
 const summaries = {};
 const order = [];
@@ -151,7 +161,8 @@ for (const [file, [kind, slug, category]] of Object.entries(MAP)) {
   for (const img of imgs) {
     const $img = $(img);
     const parentA = $img.parent("a");
-    const src = parentA.length && /googleusercontent|bp\.blogspot/.test(parentA.attr("href") || "") ? parentA.attr("href") : $img.attr("src");
+    const src =
+      parentA.length && /googleusercontent|bp\.blogspot/.test(parentA.attr("href") || "") ? parentA.attr("href") : $img.attr("src");
     if (!src || !/googleusercontent|blogspot/.test(src)) continue;
     i++;
     try {
@@ -201,8 +212,12 @@ const home = await fs.readFile(path.join(ROOT, "migration/source/home.html"), "u
 const portrait = home.match(/<meta content='([^']+)' itemprop='image_url'/)?.[1];
 const logo = home.match(/id='Header1_headerimg' src='([^']+)'/)?.[1];
 const siteDir = path.join(ROOT, "src/assets/site");
-if (portrait) await fs.rename(await download(portrait, siteDir, 1), path.join(siteDir, "portrait.jpg")).catch((e) => report.push("portrait " + e.message));
-if (logo) await fs.rename(await download(logo, siteDir, 2), path.join(siteDir, "old-header.png")).catch((e) => report.push("logo " + e.message));
+if (portrait)
+  await fs
+    .rename(await download(portrait, siteDir, 1), path.join(siteDir, "portrait.jpg"))
+    .catch((e) => report.push("portrait " + e.message));
+if (logo)
+  await fs.rename(await download(logo, siteDir, 2), path.join(siteDir, "old-header.png")).catch((e) => report.push("logo " + e.message));
 
 await fs.mkdir(path.join(ROOT, "src/data"), { recursive: true });
 await fs.writeFile(path.join(ROOT, "src/data/redirects.json"), JSON.stringify(redirects, null, 2) + "\n");

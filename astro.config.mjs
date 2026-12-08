@@ -15,6 +15,8 @@ export default defineConfig({
   site: SITE,
   base: BASE,
   trailingSlash: "always",
+  // Fetch a page when its link is hovered or focused, so navigation feels instant
+  prefetch: { prefetchAll: true },
   markdown: {
     rehypePlugins: [[rehypeBaseLinks, { base: BASE }]],
   },

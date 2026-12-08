@@ -17,11 +17,27 @@ const link = "inline-flex min-h-11 items-center text-lg text-indigo-deep underli
   />
   <div class="mx-auto max-w-page px-5 pt-10 lg:px-8">
     <nav aria-labelledby="nf-links" class="max-w-2xl">
-      <h2 id="nf-links" class="font-display text-3xl text-ink">Ίσως ψάχνατε</h2>
+      <h2 id="nf-links" class="font-display text-3xl text-ink">
+        Ίσως ψάχνατε
+      </h2>
       <ul class="mt-4 divide-y divide-mist border-y border-mist">
-        <li class="py-1"><a href={url("/")} class={link}>Αρχική σελίδα</a></li>
-        {SPECIALTIES.map((s) => <li class="py-1"><a href={url(s.href)} class={link}>{s.label}</a></li>)}
-        <li class="py-1"><a href={url("/iatreio-epikoinonia/")} class={link}>Ιατρείο & Επικοινωνία</a></li>
+        <li class="py-1">
+          <a href={url("/")} class={link}>
+            Αρχική σελίδα
+          </a>
+        </li>
+        {SPECIALTIES.map((s) => (
+          <li class="py-1">
+            <a href={url(s.href)} class={link}>
+              {s.label}
+            </a>
+          </li>
+        ))}
+        <li class="py-1">
+          <a href={url("/iatreio-epikoinonia/")} class={link}>
+            Ιατρείο & Επικοινωνία
+          </a>
+        </li>
       </ul>
     </nav>
   </div>

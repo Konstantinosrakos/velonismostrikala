@@ -16,15 +16,15 @@ npx astro check
 
 ## Structure
 
-| Path | What |
-|---|---|
-| `src/content/articles/`, `src/content/hubs/` | Medical content as Markdown/MDX (content collections, schema in `src/content.config.ts`) |
-| `src/pages/` | Routes; `[hub].astro` = specialty pages, `arthra/` = articles, `p/[legacy].ts` = old Blogger URLs → meta-refresh redirects |
-| `src/components/` | Site components; `ui/` = shadcn components (React islands only where needed) |
-| `src/lib/site.ts` | Clinic details, navigation, `url()` base-path helper |
-| `src/lib/schema.ts` | JSON-LD: Physician, Person, MedicalWebPage, BreadcrumbList |
-| `migration/` | Scrape of the old site + `convert.mjs` (Blogger → Markdown + local images) |
-| `PLAN.md`, `SITE_INVENTORY.md` | Plan and audit of the old site |
+| Path                                         | What                                                                                                                       |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `src/content/articles/`, `src/content/hubs/` | Medical content as Markdown/MDX (content collections, schema in `src/content.config.ts`)                                   |
+| `src/pages/`                                 | Routes; `[hub].astro` = specialty pages, `arthra/` = articles, `p/[legacy].ts` = old Blogger URLs → meta-refresh redirects |
+| `src/components/`                            | Site components; `ui/` = shadcn components (React islands only where needed)                                               |
+| `src/lib/site.ts`                            | Clinic details, navigation, `url()` base-path helper                                                                       |
+| `src/lib/schema.ts`                          | JSON-LD: Physician, Person, MedicalWebPage, BreadcrumbList                                                                 |
+| `migration/`                                 | Scrape of the old site + `convert.mjs` (Blogger → Markdown + local images)                                                 |
+| `PLAN.md`, `SITE_INVENTORY.md`               | Plan and audit of the old site                                                                                             |
 
 ## Moving to the real domain later
 

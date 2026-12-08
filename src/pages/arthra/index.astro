@@ -24,7 +24,12 @@ const slug = (c: string) => CATEGORY_SLUG[c] ?? c.toLowerCase().replace(/\s+/g, 
 <BaseLayout
   title="Άρθρα για τον βελονισμό και την υγεία | Dr. Π. Αναγνωστόπουλος"
   description="Άρθρα του παθολόγου–βελονιστή Π. Αναγνωστόπουλου για τον βελονισμό, την Παραδοσιακή Κινεζική Ιατρική, το κάπνισμα, την παχυσαρκία και την ιστορία του βελονισμού."
-  jsonLd={[breadcrumbJsonLd(site, [{ name: "Αρχική", path: "/" }, { name: "Άρθρα", path: "/arthra/" }])]}
+  jsonLd={[
+    breadcrumbJsonLd(site, [
+      { name: "Αρχική", path: "/" },
+      { name: "Άρθρα", path: "/arthra/" },
+    ]),
+  ]}
 >
   <PageHeader
     title="Άρθρα"
@@ -32,44 +37,45 @@ const slug = (c: string) => CATEGORY_SLUG[c] ?? c.toLowerCase().replace(/\s+/g, 
   >
     <nav aria-label="Κατηγορίες" class="mt-8">
       <ul class="flex flex-wrap gap-2">
-        {
-          categories.map((c) => (
-            <li>
-              <a href={`#${slug(c)}`} class="press inline-flex h-11 items-center rounded-full border border-white/35 bg-white/5 px-4 text-sm text-white hover:border-acupoint hover:bg-white/10">
-                {c}
-              </a>
-            </li>
-          ))
-        }
+        {categories.map((c) => (
+          <li>
+            <a
+              href={`#${slug(c)}`}
+              class="press inline-flex h-11 items-center rounded-full border border-white/35 bg-white/5 px-4 text-sm text-white hover:border-acupoint hover:bg-white/10"
+            >
+              {c}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
   </PageHeader>
 
   <div class="mx-auto max-w-page space-y-16 px-5 pt-14 lg:px-8">
-    {
-      categories.map((c) => (
-        <section aria-labelledby={slug(c)}>
-          <h2 id={slug(c)} class="font-display text-3xl text-ink">
-            {c}
-          </h2>
-          <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {all
-              .filter((a) => a.data.category === c)
-              .map((a) => (
-                <li>
-                  <a href={url(`/arthra/${a.id}/`)} class="group block h-full rounded-xl">
-                    <Card className="h-full ring-0 border border-mist transition-colors group-hover:border-indigo">
-                      <CardHeader>
-                        <CardTitle className="font-display text-2xl leading-snug font-normal text-ink">{a.data.title}</CardTitle>
-                        {a.data.description && <CardDescription className="line-clamp-3 text-base text-ink-muted">{a.data.description}</CardDescription>}
-                      </CardHeader>
-                    </Card>
-                  </a>
-                </li>
-              ))}
-          </ul>
-        </section>
-      ))
-    }
+    {categories.map((c) => (
+      <section aria-labelledby={slug(c)}>
+        <h2 id={slug(c)} class="font-display text-3xl text-ink">
+          {c}
+        </h2>
+        <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {all
+            .filter((a) => a.data.category === c)
+            .map((a) => (
+              <li>
+                <a href={url(`/arthra/${a.id}/`)} class="group block h-full rounded-xl">
+                  <Card className="h-full ring-0 border border-mist transition-colors group-hover:border-indigo">
+                    <CardHeader>
+                      <CardTitle className="font-display text-2xl leading-snug font-normal text-ink">{a.data.title}</CardTitle>
+                      {a.data.description && (
+                        <CardDescription className="line-clamp-3 text-base text-ink-muted">{a.data.description}</CardDescription>
+                      )}
+                    </CardHeader>
+                  </Card>
+                </a>
+              </li>
+            ))}
+        </ul>
+      </section>
+    ))}
   </div>
 </BaseLayout>

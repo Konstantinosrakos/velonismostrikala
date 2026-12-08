@@ -21,15 +21,31 @@ export const CLINIC = {
   mobileHref: "tel:+306977931317",
   fax: "24310 72325",
   email: "panosanagnostopolos@yahoo.gr",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=%CE%9C%CE%B9%CE%B1%CE%BF%CF%8D%CE%BB%CE%B7+31%2C+%CE%A4%CF%81%CE%AF%CE%BA%CE%B1%CE%BB%CE%B1+42100",
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=%CE%9C%CE%B9%CE%B1%CE%BF%CF%8D%CE%BB%CE%B7+31%2C+%CE%A4%CF%81%CE%AF%CE%BA%CE%B1%CE%BB%CE%B1+42100",
 } as const;
 
 export const SITE_NAME = "Βελονισμός Τρίκαλα";
 
 export const SPECIALTIES = [
-  { href: "/velonismos/", label: "Βελονισμός", short: "Πώς λειτουργεί, ενδείξεις, διαδικασία", blurb: "Ιατρικός και κινεζικός βελονισμός: πώς λειτουργεί, σε ποιες παθήσεις βοηθά, πώς γίνεται μια συνεδρία." },
-  { href: "/arteriaki-ypertasi/", label: "Αρτηριακή Υπέρταση", short: "Ορισμός, ταξινόμηση, παράγοντες κινδύνου", blurb: "Ορισμός, ταξινόμηση των τιμών πίεσης και οι παράγοντες κινδύνου." },
-  { href: "/paxysarkia/", label: "Παχυσαρκία", short: "Δείκτες, αίτια, επιπλοκές, αντιμετώπιση", blurb: "Δείκτες μέτρησης, αίτια, επιπλοκές και τρόποι αντιμετώπισης." },
+  {
+    href: "/velonismos/",
+    label: "Βελονισμός",
+    short: "Πώς λειτουργεί, ενδείξεις, διαδικασία",
+    blurb: "Ιατρικός και κινεζικός βελονισμός: πώς λειτουργεί, σε ποιες παθήσεις βοηθά, πώς γίνεται μια συνεδρία.",
+  },
+  {
+    href: "/arteriaki-ypertasi/",
+    label: "Αρτηριακή Υπέρταση",
+    short: "Ορισμός, ταξινόμηση, παράγοντες κινδύνου",
+    blurb: "Ορισμός, ταξινόμηση των τιμών πίεσης και οι παράγοντες κινδύνου.",
+  },
+  {
+    href: "/paxysarkia/",
+    label: "Παχυσαρκία",
+    short: "Δείκτες, αίτια, επιπλοκές, αντιμετώπιση",
+    blurb: "Δείκτες μέτρησης, αίτια, επιπλοκές και τρόποι αντιμετώπισης.",
+  },
 ] as const;
 
 export const NAV = [

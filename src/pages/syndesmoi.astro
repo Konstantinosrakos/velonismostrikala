@@ -32,31 +32,32 @@ const site = Astro.site!;
     ]),
   ]}
 >
-  <PageHeader title="Χρήσιμοι Σύνδεσμοι" lead="Επιστημονικοί φορείς για την παχυσαρκία και την οστεοπόρωση, στους οποίους είναι μέλος ο γιατρός." />
+  <PageHeader
+    title="Χρήσιμοι Σύνδεσμοι"
+    lead="Επιστημονικοί φορείς για την παχυσαρκία και την οστεοπόρωση, στους οποίους είναι μέλος ο γιατρός."
+  />
 
   <div class="mx-auto max-w-page px-5 pt-12 lg:px-8">
     <ul class="divide-y divide-mist border-y border-mist">
-      {
-        links.map((l) => (
-          <li class="py-8">
-            <h2 class="font-display text-3xl leading-tight text-ink">
-              <a
-                href={l.href}
-                target="_blank"
-                rel="noopener"
-                class="decoration-acupoint decoration-2 underline-offset-[0.25em] hover:underline"
-              >
-                {l.name}
-                <span class="sr-only"> (νέα καρτέλα)</span>
-              </a>
-            </h2>
-            <p class="mt-1 text-sm text-indigo-deep">
-              {l.abbr} · {l.domain}
-            </p>
-            <p class="mt-4 text-ink-muted text-pretty">{l.text}</p>
-          </li>
-        ))
-      }
+      {links.map((l) => (
+        <li class="py-8">
+          <h2 class="font-display text-3xl leading-tight text-ink">
+            <a
+              href={l.href}
+              target="_blank"
+              rel="noopener"
+              class="decoration-acupoint decoration-2 underline-offset-[0.25em] hover:underline"
+            >
+              {l.name}
+              <span class="sr-only"> (νέα καρτέλα)</span>
+            </a>
+          </h2>
+          <p class="mt-1 text-sm text-indigo-deep">
+            {l.abbr} · {l.domain}
+          </p>
+          <p class="mt-4 text-ink-muted text-pretty">{l.text}</p>
+        </li>
+      ))}
     </ul>
   </div>
 </BaseLayout>

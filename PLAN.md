@@ -4,16 +4,16 @@ Rebuild the Blogger site (see `SITE_INVENTORY.md`) as a fast, mobile-first stati
 
 ## 0. Tooling (installed 2026-12-08)
 
-| Tool | Type | Used for |
-|---|---|---|
-| `astro` | skill | Astro project structure, content collections, build |
-| `frontend-design` | skill | Design direction (section 2) |
-| `web-design-guidelines` | skill | Review pass on all components (Phase 5) |
-| `seo-audit` | skill | SEO checklist (section 5) and post-launch audit |
-| `astro-docs` | MCP (user) | Current Astro docs while building |
-| `shadcn` | MCP (project `.mcp.json`) | Browse and install shadcn components |
-| `playwright` | MCP (user) | Screenshots at 375 / 768 / 1280px, visual QA |
-| `context7` | MCP | Docs for Tailwind, shadcn and other libraries |
+| Tool                    | Type                      | Used for                                            |
+| ----------------------- | ------------------------- | --------------------------------------------------- |
+| `astro`                 | skill                     | Astro project structure, content collections, build |
+| `frontend-design`       | skill                     | Design direction (section 2)                        |
+| `web-design-guidelines` | skill                     | Review pass on all components (Phase 5)             |
+| `seo-audit`             | skill                     | SEO checklist (section 5) and post-launch audit     |
+| `astro-docs`            | MCP (user)                | Current Astro docs while building                   |
+| `shadcn`                | MCP (project `.mcp.json`) | Browse and install shadcn components                |
+| `playwright`            | MCP (user)                | Screenshots at 375 / 768 / 1280px, visual QA        |
+| `context7`              | MCP                       | Docs for Tailwind, shadcn and other libraries       |
 
 Restart Claude Code once so the new MCP servers load (check with `/mcp`).
 
@@ -48,16 +48,16 @@ src/
 
 ### Where shadcn is used
 
-| shadcn component | Used for | JavaScript? |
-|---|---|---|
-| NavigationMenu | Desktop primary nav | Rendered static, no hydration |
-| **Sheet** | Mobile menu drawer | `client:media` (mobile only) |
-| **Dialog + Carousel** | Clinic photo lightbox | `client:visible` |
-| **Accordion** | "Conditions by body system" on the acupuncture hub (11 groups) | `client:visible`; content stays in the HTML for SEO |
-| Table | Blood-pressure classification, applications tables | None |
-| Card | Article list, books, useful links | None |
-| Breadcrumb | Article and hub pages | None |
-| Button, Badge, Separator, AspectRatio | General use, video and map frames | None |
+| shadcn component                      | Used for                                                       | JavaScript?                                         |
+| ------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------- |
+| NavigationMenu                        | Desktop primary nav                                            | Rendered static, no hydration                       |
+| **Sheet**                             | Mobile menu drawer                                             | `client:media` (mobile only)                        |
+| **Dialog + Carousel**                 | Clinic photo lightbox                                          | `client:visible`                                    |
+| **Accordion**                         | "Conditions by body system" on the acupuncture hub (11 groups) | `client:visible`; content stays in the HTML for SEO |
+| Table                                 | Blood-pressure classification, applications tables             | None                                                |
+| Card                                  | Article list, books, useful links                              | None                                                |
+| Breadcrumb                            | Article and hub pages                                          | None                                                |
+| Button, Badge, Separator, AspectRatio | General use, video and map frames                              | None                                                |
 
 Rule: if a native element does the job (`<details>`, CSS `scroll-behavior`), use it instead of hydrating React.
 
@@ -67,12 +67,12 @@ Rule: if a native element does the job (`<details>`, CSS `scroll-behavior`), use
 
 ### Tokens
 
-| Name | Hex | Role |
-|---|---|---|
-| Paper | `#F6F8F7` | Background (cool, deliberately not cream) |
-| Ink | `#1C2B33` | Text, deep slate blue |
-| Jade | `#2F6B5E` | Primary color: links, buttons, headings accent |
-| Mist | `#DCE6E2` | Surfaces, dividers, table stripes |
+| Name     | Hex       | Role                                                                                                                |
+| -------- | --------- | ------------------------------------------------------------------------------------------------------------------- |
+| Paper    | `#F6F8F7` | Background (cool, deliberately not cream)                                                                           |
+| Ink      | `#1C2B33` | Text, deep slate blue                                                                                               |
+| Jade     | `#2F6B5E` | Primary color: links, buttons, headings accent                                                                      |
+| Mist     | `#DCE6E2` | Surfaces, dividers, table stripes                                                                                   |
 | Acupoint | `#C83200` | Signature dots and focus ring only; taken from the **original site's hover color**, as continuity with the old site |
 
 - **Type:** **GFS Didot** (Greek Font Society) for display and headings, a classical Greek serif that suits a doctor writing on medicine's history. **Commissioner** (variable, drawn by a Greek type designer, full Greek support) for body and UI. Body text 18px at 1.6 line height, with lines capped at about 70 characters.
@@ -140,6 +140,7 @@ Rule: if a native element does the job (`<details>`, CSS `scroll-behavior`), use
 ## 5. SEO (from `seo-audit`, with emphasis on local and medical SEO)
 
 **Technical**
+
 - `site: 'https://www.velonismostrikala.gr'`, served only over HTTPS (GitHub Pages "Enforce HTTPS"), with self-referencing canonicals on every page.
 - `@astrojs/sitemap`, `robots.txt` pointing to the new sitemap, and a custom 404 page.
 - **Old URLs are kept working:** every `/p/blog-page_*.html` and `/2013/01/blog-post.html` maps to its new URL in Astro's `redirects` config. GitHub Pages can't send real 301s, so Astro outputs instant meta-refresh pages, which Google treats as permanent redirects. Each new page also carries its canonical tag.
@@ -147,17 +148,20 @@ Rule: if a native element does the job (`<details>`, CSS `scroll-behavior`), use
 - Core Web Vitals targets: LCP under 2.5s, CLS under 0.1, INP under 200ms. Expected to be easy, since the site is static and ships little JavaScript.
 
 **On-page**
+
 - A unique Greek `<title>` (50–60 characters) and meta description (150–160 characters) for each page, e.g. "Βελονισμός στα Τρίκαλα – Dr. Π. Αναγνωστόπουλος, Παθολόγος".
 - Real headings in place of the bold paragraphs, and internal links between related articles and their hub page.
 - Open Graph and Twitter tags with a per-page image (default: the doctor's portrait).
 
 **Structured data (JSON-LD, in the static HTML)**
+
 - `Physician` on the home and contact pages: name, `medicalSpecialty`, address Μιαούλη 31, Τρίκαλα 42100, telephone, geo coordinates, opening hours (still needed), `sameAs`.
 - `Person` for the doctor (alumniOf ΑΠΘ, credentials), linked as `author` on every article.
 - `MedicalWebPage` or `Article` with `author`, `datePublished`, `dateModified` and `lastReviewed`; `BreadcrumbList` on inner pages; `Book` on the books page.
 - Validate with the Google Rich Results Test after deploying.
 
 **Local and medical trust (YMYL)**
+
 - Name, address and phone identical on the site, Google Business Profile and directories. Verify the Business Profile exists and links to the site.
 - An author box with credentials on every article, a "last reviewed" date, and a short medical disclaimer in the footer.
 - After launch: verify Search Console, submit the new sitemap, and watch the coverage report for the old URLs.

@@ -19,11 +19,7 @@ export default function ConditionsAccordion({ groups }: { groups: ConditionGroup
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
   return (
-    <Accordion
-      type="multiple"
-      data-hydrated={hydrated ? "" : undefined}
-      className="mt-6 rounded-lg border border-mist bg-white"
-    >
+    <Accordion type="multiple" data-hydrated={hydrated ? "" : undefined} className="mt-6 rounded-lg border border-mist bg-white">
       {groups.map((g, i) => (
         <AccordionItem key={g.title} value={`group-${i}`} className="border-mist px-4 sm:px-5 [&_h3]:mt-0">
           <AccordionTrigger className="min-h-14 items-center gap-3 py-3 font-display text-[1.3rem] leading-snug font-normal text-ink transition-colors hover:text-indigo-deep hover:no-underline focus-visible:border-transparent focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acupoint focus-visible:outline-solid **:data-[slot=accordion-trigger-icon]:size-5 **:data-[slot=accordion-trigger-icon]:text-indigo">

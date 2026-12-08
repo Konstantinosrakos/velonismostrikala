@@ -25,7 +25,14 @@ const site = Astro.site!;
   description={d.description}
   image={d.cover}
   jsonLd={[
-    medicalPageJsonLd(site, { title: d.title, description: d.description, path, published: d.published, updated: d.updated, reviewed: d.reviewed }),
+    medicalPageJsonLd(site, {
+      title: d.title,
+      description: d.description,
+      path,
+      published: d.published,
+      updated: d.updated,
+      reviewed: d.reviewed,
+    }),
     personJsonLd(site),
     breadcrumbJsonLd(site, [
       { name: "Αρχική", path: "/" },
@@ -40,19 +47,17 @@ const site = Astro.site!;
         <MeridianToc headings={headings} />
       </div>
       <div class="min-w-0">
-        {
-          d.cover && (
-            <Image
-              src={d.cover}
-              alt={d.coverAlt ?? ""}
-              widths={[480, 768, 1100]}
-              sizes="(min-width: 1024px) 648px, 100vw"
-              class="mb-10 aspect-[16/9] w-full max-w-prose-med rounded-lg object-cover"
-              fetchpriority="high"
-              loading="eager"
-            />
-          )
-        }
+        {d.cover && (
+          <Image
+            src={d.cover}
+            alt={d.coverAlt ?? ""}
+            widths={[480, 768, 1100]}
+            sizes="(min-width: 1024px) 648px, 100vw"
+            class="mb-10 aspect-[16/9] w-full max-w-prose-med rounded-lg object-cover"
+            fetchpriority="high"
+            loading="eager"
+          />
+        )}
         <div class="prose-med">
           <Content />
         </div>

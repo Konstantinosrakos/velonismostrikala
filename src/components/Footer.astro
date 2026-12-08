@@ -8,43 +8,70 @@ const link = "inline-flex min-h-11 items-center underline-offset-4 hover:underli
 <footer class="mt-24 border-t border-mist bg-ink text-paper/90">
   <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr] lg:px-8">
     <div>
-      <p class="font-display text-2xl text-paper">{DOCTOR.honorific} {DOCTOR.name}</p>
+      <p class="font-display text-2xl text-paper">
+        {DOCTOR.honorific} {DOCTOR.name}
+      </p>
       <p class="mt-1 text-paper/75">{DOCTOR.specialty}</p>
       <address class="mt-5 not-italic">
         <p>
-          <a class={link} href={CLINIC.mapsUrl} target="_blank" rel="noopener"
-            >{CLINIC.street}, {CLINIC.city} {CLINIC.postalCode}<span class="sr-only"> (χάρτης Google, νέα καρτέλα)</span></a
-          >
+          <a class={link} href={CLINIC.mapsUrl} target="_blank" rel="noopener">
+            {CLINIC.street}, {CLINIC.city} {CLINIC.postalCode}
+            <span class="sr-only"> (χάρτης Google, νέα καρτέλα)</span>
+          </a>
         </p>
         <p>
-          Τηλ.: <a class={link} href={CLINIC.phoneHref}>{CLINIC.phone}</a>
+          Τηλ.:{" "}
+          <a class={link} href={CLINIC.phoneHref}>
+            {CLINIC.phone}
+          </a>
         </p>
         <p>
-          Κιν.: <a class={link} href={CLINIC.mobileHref}>{CLINIC.mobile}</a>
+          Κιν.:{" "}
+          <a class={link} href={CLINIC.mobileHref}>
+            {CLINIC.mobile}
+          </a>
         </p>
-        <p><a class:list={[link, "break-all"]} href={`mailto:${CLINIC.email}`}>{CLINIC.email}</a></p>
+        <p>
+          <a class:list={[link, "break-all"]} href={`mailto:${CLINIC.email}`}>
+            {CLINIC.email}
+          </a>
+        </p>
       </address>
     </div>
     <nav aria-label="Ειδικότητες">
       <p class="text-sm text-paper/60">Ειδικότητες</p>
       <ul class="mt-1">
-        {SPECIALTIES.map((s) => <li><a class={link} href={url(s.href)}>{s.label}</a></li>)}
+        {SPECIALTIES.map((s) => (
+          <li>
+            <a class={link} href={url(s.href)}>
+              {s.label}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
     <nav aria-label="Ιατρείο">
       <p class="text-sm text-paper/60">Ιατρείο</p>
       <ul class="mt-1">
-        {NAV.map((s) => <li><a class={link} href={url(s.href)}>{s.label}</a></li>)}
+        {NAV.map((s) => (
+          <li>
+            <a class={link} href={url(s.href)}>
+              {s.label}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
   </div>
   <div class="border-t border-paper/15">
     <div class="mx-auto max-w-7xl space-y-2 px-5 py-6 text-sm text-paper/65 lg:px-8">
       <p>
-        Οι πληροφορίες του ιστότοπου έχουν ενημερωτικό χαρακτήρα και δεν αντικαθιστούν την ιατρική εξέταση. Για
-        οποιοδήποτε πρόβλημα υγείας συμβουλευτείτε τον γιατρό σας.
+        Οι πληροφορίες του ιστότοπου έχουν ενημερωτικό χαρακτήρα και δεν αντικαθιστούν την ιατρική εξέταση. Για οποιοδήποτε πρόβλημα υγείας
+        συμβουλευτείτε τον γιατρό σας.
       </p>
-      <p>© {year} {DOCTOR.name}</p>
+      <p>
+        © {year} {DOCTOR.name}
+      </p>
     </div>
   </div>
 </footer>

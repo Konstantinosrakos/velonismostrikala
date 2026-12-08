@@ -36,7 +36,14 @@ const site = Astro.site!;
   image={d.cover}
   ogType="article"
   jsonLd={[
-    medicalPageJsonLd(site, { title: d.title, description: d.description, path, published: d.published, updated: d.updated, reviewed: d.reviewed }),
+    medicalPageJsonLd(site, {
+      title: d.title,
+      description: d.description,
+      path,
+      published: d.published,
+      updated: d.updated,
+      reviewed: d.reviewed,
+    }),
     personJsonLd(site),
     breadcrumbJsonLd(site, [
       { name: "Αρχική", path: "/" },
@@ -47,61 +54,63 @@ const site = Astro.site!;
 >
   <article>
     <PageHeader title={d.title} trail={[{ name: "Άρθρα", path: "/arthra/" }]}>
-      <div class="mt-5"><Badge variant="secondary" className="text-sm">{d.category}</Badge></div>
+      <div class="mt-5">
+        <Badge variant="secondary" className="text-sm">
+          {d.category}
+        </Badge>
+      </div>
     </PageHeader>
     <div class="mx-auto mt-10 grid max-w-page gap-10 px-5 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16 lg:px-8">
       <div class:list={["lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto", !hasToc && "hidden lg:block"]}>
         <MeridianToc headings={headings} />
         <a
           href={url("/arthra/")}
-          class:list={["hidden min-h-11 items-center gap-2 text-[0.95rem] text-indigo-deep underline-offset-4 hover:underline lg:inline-flex", hasToc ? "mt-8" : "-mt-2.5"]}
-          ><span aria-hidden="true">←</span> Όλα τα άρθρα</a
+          class:list={[
+            "hidden min-h-11 items-center gap-2 text-[0.95rem] text-indigo-deep underline-offset-4 hover:underline lg:inline-flex",
+            hasToc ? "mt-8" : "-mt-2.5",
+          ]}
         >
+          <span aria-hidden="true">←</span> Όλα τα άρθρα
+        </a>
       </div>
       <div class="min-w-0">
-        {
-          d.cover && (
-            <Image
-              src={d.cover}
-              alt={d.coverAlt ?? ""}
-              widths={[480, 768, 1100]}
-              sizes="(min-width: 1024px) 648px, 100vw"
-              class="mb-10 aspect-[16/9] w-full max-w-prose-med rounded-lg object-cover"
-              fetchpriority="high"
-              loading="eager"
-            />
-          )
-        }
+        {d.cover && (
+          <Image
+            src={d.cover}
+            alt={d.coverAlt ?? ""}
+            widths={[480, 768, 1100]}
+            sizes="(min-width: 1024px) 648px, 100vw"
+            class="mb-10 aspect-[16/9] w-full max-w-prose-med rounded-lg object-cover"
+            fetchpriority="high"
+            loading="eager"
+          />
+        )}
         <div class="prose-med">
           <Content />
         </div>
         <AuthorBox updated={d.updated} reviewed={d.reviewed} />
         <ContactStrip />
 
-        {
-          related.length > 0 && (
-            <nav aria-labelledby="related" class="mt-16 max-w-prose-med">
-              <h2 id="related" class="font-display text-3xl">
-                Σχετικά άρθρα
-              </h2>
-              <ul class="mt-6 grid gap-4 sm:grid-cols-2">
-                {related.map((r) => (
-                  <li>
-                    <a
-                      href={url(`/arthra/${r.id}/`)}
-                      class="block h-full rounded-lg border border-mist bg-white p-5 transition-colors hover:border-indigo"
-                    >
-                      <span class="block font-display text-xl leading-snug text-ink">{r.data.title}</span>
-                      {r.data.description && (
-                        <span class="mt-2 line-clamp-2 text-[0.95rem] text-ink-muted">{r.data.description}</span>
-                      )}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          )
-        }
+        {related.length > 0 && (
+          <nav aria-labelledby="related" class="mt-16 max-w-prose-med">
+            <h2 id="related" class="font-display text-3xl">
+              Σχετικά άρθρα
+            </h2>
+            <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+              {related.map((r) => (
+                <li>
+                  <a
+                    href={url(`/arthra/${r.id}/`)}
+                    class="block h-full rounded-lg border border-mist bg-white p-5 transition-colors hover:border-indigo"
+                  >
+                    <span class="block font-display text-xl leading-snug text-ink">{r.data.title}</span>
+                    {r.data.description && <span class="mt-2 line-clamp-2 text-[0.95rem] text-ink-muted">{r.data.description}</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </div>
     </div>
   </article>

@@ -12,42 +12,45 @@ const link = "inline-flex min-h-11 items-center text-indigo-deep underline decor
 ---
 
 <section aria-labelledby="contact-strip-title" class="mt-6 max-w-prose-med rounded-lg border border-mist p-5">
-  <h2 id="contact-strip-title" class="font-display text-[1.4rem] leading-tight text-ink">Ραντεβού στο ιατρείο</h2>
+  <h2 id="contact-strip-title" class="font-display text-[1.4rem] leading-tight text-ink">
+    Ραντεβού στο ιατρείο
+  </h2>
   <p class="mt-1 text-[0.95rem] text-ink-muted">Ραντεβού κατόπιν τηλεφωνικής επικοινωνίας.</p>
 
   <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-5 text-[0.95rem]">
     <div class="contents">
       <dt class="flex min-h-11 items-center text-ink-muted">Τηλέφωνο</dt>
       <dd>
-        <a class={link} href={CLINIC.phoneHref}>{CLINIC.phone}</a>
+        <a class={link} href={CLINIC.phoneHref}>
+          {CLINIC.phone}
+        </a>
       </dd>
     </div>
     <div class="contents">
       <dt class="flex min-h-11 items-center text-ink-muted">Κινητό</dt>
       <dd>
-        <a class={link} href={CLINIC.mobileHref}>{CLINIC.mobile}</a>
+        <a class={link} href={CLINIC.mobileHref}>
+          {CLINIC.mobile}
+        </a>
       </dd>
     </div>
     <div class="contents">
       <dt class="flex min-h-11 items-center text-ink-muted">Διεύθυνση</dt>
       <dd>
-        <a class={link} href={CLINIC.mapsUrl} target="_blank" rel="noopener"
-          >{address}<span class="sr-only"> (χάρτης Google, νέα καρτέλα)</span></a
-        >
+        <a class={link} href={CLINIC.mapsUrl} target="_blank" rel="noopener">
+          {address}
+          <span class="sr-only"> (χάρτης Google, νέα καρτέλα)</span>
+        </a>
       </dd>
     </div>
   </dl>
 
   <div class="mt-4 flex flex-wrap gap-2">
-    <a href={CLINIC.phoneHref} class:list={[btn, "bg-indigo text-white hover:bg-indigo-deep"]}
-      >Κλήση<span class="sr-only"> στο {CLINIC.phone}</span></a
-    >
-    <a
-      href={CLINIC.mapsUrl}
-      target="_blank"
-      rel="noopener"
-      class:list={[btn, "border border-indigo text-indigo-deep hover:bg-mist-soft"]}
-      >Οδηγίες<span class="sr-only"> μετάβασης στο Google Maps (νέα καρτέλα)</span></a
-    >
+    <a href={CLINIC.phoneHref} class:list={[btn, "bg-indigo text-white hover:bg-indigo-deep"]}>
+      Κλήση<span class="sr-only"> στο {CLINIC.phone}</span>
+    </a>
+    <a href={CLINIC.mapsUrl} target="_blank" rel="noopener" class:list={[btn, "border border-indigo text-indigo-deep hover:bg-mist-soft"]}>
+      Οδηγίες<span class="sr-only"> μετάβασης στο Google Maps (νέα καρτέλα)</span>
+    </a>
   </div>
 </section>

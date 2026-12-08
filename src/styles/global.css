@@ -116,26 +116,26 @@
   --radius-xl: calc(var(--radius) * 1.4);
 }
 
-/* shadcn variables mapped onto the site palette */
+/* shadcn variables mapped onto the site palette: the hex values live only in @theme above */
 :root {
-  --background: #f7f8fb;
-  --foreground: #141b33;
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
   --card: #ffffff;
-  --card-foreground: #141b33;
+  --card-foreground: var(--color-ink);
   --popover: #ffffff;
-  --popover-foreground: #141b33;
-  --primary: #27396e;
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-indigo);
   --primary-foreground: #ffffff;
-  --secondary: #e1e5f0;
-  --secondary-foreground: #141b33;
-  --muted: #eef1f7;
-  --muted-foreground: #4b536b;
-  --accent: #e1e5f0;
-  --accent-foreground: #141b33;
+  --secondary: var(--color-mist);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-mist-soft);
+  --muted-foreground: var(--color-ink-muted);
+  --accent: var(--color-mist);
+  --accent-foreground: var(--color-ink);
   --destructive: #b42318;
   --border: #d3d9e7;
   --input: #d3d9e7;
-  --ring: #b8862b;
+  --ring: var(--color-acupoint);
   --radius: 0.375rem;
 }
 
