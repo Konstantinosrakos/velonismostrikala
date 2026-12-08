@@ -16,11 +16,14 @@ const more = NAV.filter((n) => !PRIMARY_EXTRA.includes(n.href)).map(link);
 <header class="sticky top-0 z-40 border-b border-mist bg-paper/92 backdrop-blur supports-[backdrop-filter]:bg-paper/80">
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-3 lg:px-8">
     <a href={url("/")} class="group flex min-w-0 items-center gap-3 py-1" aria-label="Αρχική σελίδα">
-      <!-- monogram: a needle-point on a meridian -->
-      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" class="shrink-0">
-        <line x1="14" y1="1" x2="14" y2="27" stroke="var(--color-indigo)" stroke-width="1.5"></line>
-        <circle cx="14" cy="9" r="3.2" fill="var(--color-acupoint)"></circle>
-        <circle cx="14" cy="19" r="2.2" fill="none" stroke="var(--color-indigo)" stroke-width="1.5"></circle>
+      <!-- mark: a needle into a gold acupoint, rings spreading from it (same as the favicon) -->
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true" class="size-7 shrink-0 sm:size-[34px]">
+        <rect width="64" height="64" rx="14" fill="var(--color-indigo-deep)"></rect>
+        <circle cx="32" cy="40" r="17" fill="none" stroke="var(--color-acupoint)" stroke-opacity=".5" stroke-width="3"></circle>
+        <circle cx="32" cy="40" r="10" fill="none" stroke="var(--color-acupoint)" stroke-opacity=".85" stroke-width="3"></circle>
+        <line x1="32" y1="10" x2="32" y2="40" stroke="#fff" stroke-width="3.5" stroke-linecap="round"></line>
+        <rect x="28" y="5" width="8" height="14" rx="2.5" fill="#fff"></rect>
+        <circle cx="32" cy="40" r="5" fill="var(--color-acupoint)"></circle>
       </svg>
       <span class="min-w-0 leading-tight">
         <span class="block truncate font-display text-lg text-ink sm:text-xl"><span class="hidden sm:inline">{DOCTOR.honorific} </span>{DOCTOR.shortName}</span>
