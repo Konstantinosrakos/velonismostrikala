@@ -35,7 +35,7 @@ const slug = (c: string) => CATEGORY_SLUG[c] ?? c.toLowerCase().replace(/\s+/g, 
         {
           categories.map((c) => (
             <li>
-              <a href={`#${slug(c)}`} class="inline-flex h-11 items-center rounded-full border border-mist bg-white px-4 text-sm hover:border-jade">
+              <a href={`#${slug(c)}`} class="inline-flex h-11 items-center rounded-full border border-mist bg-white px-4 text-sm hover:border-indigo">
                 {c}
               </a>
             </li>
@@ -58,7 +58,7 @@ const slug = (c: string) => CATEGORY_SLUG[c] ?? c.toLowerCase().replace(/\s+/g, 
               .map((a) => (
                 <li>
                   <a href={url(`/arthra/${a.id}/`)} class="group block h-full rounded-xl">
-                    <Card className="h-full ring-0 border border-mist transition-colors group-hover:border-jade">
+                    <Card className="h-full ring-0 border border-mist transition-colors group-hover:border-indigo">
                       <CardHeader>
                         <CardTitle className="font-display text-2xl leading-snug font-normal text-ink">{a.data.title}</CardTitle>
                         {a.data.description && <CardDescription className="line-clamp-3 text-base text-ink-muted">{a.data.description}</CardDescription>}

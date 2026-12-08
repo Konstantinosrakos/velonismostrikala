@@ -24,7 +24,7 @@ export default function MobileNav({ links, specialtiesCount }: { links: Link[]; 
           <SheetDescription className="sr-only">Πλοήγηση στις σελίδες του ιατρείου</SheetDescription>
           {/* Contact is one tap away from anywhere on the site */}
           <div className="grid grid-cols-2 gap-2">
-            <a href={CLINIC.phoneHref} className={`${contact} bg-jade text-white hover:bg-jade-deep`}>
+            <a href={CLINIC.phoneHref} className={`${contact} bg-indigo text-white hover:bg-indigo-deep`}>
               <Phone className="size-4" aria-hidden="true" />
               Κλήση<span className="sr-only"> {CLINIC.phone}</span>
             </a>
@@ -32,7 +32,7 @@ export default function MobileNav({ links, specialtiesCount }: { links: Link[]; 
               href={CLINIC.mapsUrl}
               target="_blank"
               rel="noopener"
-              className={`${contact} border border-jade bg-white text-jade-deep hover:bg-mist-soft`}
+              className={`${contact} border border-indigo bg-white text-indigo-deep hover:bg-mist-soft`}
             >
               <MapPin className="size-4" aria-hidden="true" />
               Οδηγίες<span className="sr-only"> στο Google Maps (νέα καρτέλα)</span>
@@ -41,17 +41,17 @@ export default function MobileNav({ links, specialtiesCount }: { links: Link[]; 
         </SheetHeader>
         <nav aria-label="Κύρια πλοήγηση" className="overflow-y-auto px-3 pb-8">
           <p className="px-3 pt-5 pb-2 text-sm text-ink-muted">Ειδικότητες</p>
-          <ul className="relative ml-3 border-l border-jade/50">
+          <ul className="relative ml-3 border-l border-indigo/50">
             {specialties.map((l) => (
               <li key={l.href} className="relative">
                 <span
                   aria-hidden="true"
-                  className={`absolute top-1/2 -left-[5px] size-[9px] -translate-y-1/2 rounded-full ${l.current ? "bg-acupoint" : "border border-jade bg-paper"}`}
+                  className={`absolute top-1/2 -left-[5px] size-[9px] -translate-y-1/2 rounded-full ${l.current ? "bg-acupoint" : "border border-indigo bg-paper"}`}
                 />
                 <a
                   href={l.href}
                   aria-current={l.current ? "page" : undefined}
-                  className="block py-3 pl-5 font-display text-xl text-ink hover:text-jade-deep"
+                  className="block py-3 pl-5 font-display text-xl text-ink hover:text-indigo-deep"
                 >
                   {l.label}
                 </a>
@@ -65,7 +65,7 @@ export default function MobileNav({ links, specialtiesCount }: { links: Link[]; 
                 <a
                   href={l.href}
                   aria-current={l.current ? "page" : undefined}
-                  className={`flex min-h-11 items-center rounded px-3 text-base hover:bg-mist-soft ${l.current ? "font-medium text-jade-deep" : "text-ink"}`}
+                  className={`flex min-h-11 items-center rounded px-3 text-base hover:bg-mist-soft ${l.current ? "font-medium text-indigo-deep" : "text-ink"}`}
                 >
                   {l.label}
                 </a>

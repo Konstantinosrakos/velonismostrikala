@@ -1,5 +1,5 @@
 ---
-/** The signature element: a jade meridian line with acupoints for each section.
+/** The signature element: an indigo meridian line with acupoints for each section.
  *  The current section's point fills red as you scroll (progressive enhancement). */
 interface Props {
   headings: { depth: number; slug: string; text: string }[];
@@ -13,7 +13,7 @@ const items = Astro.props.headings.filter((h) => h.depth === 2);
       <p id="toc-title" class="mb-3 text-sm text-ink-muted">
         Σε αυτή τη σελίδα
       </p>
-      <ol class="relative ml-2 border-l border-jade/60">
+      <ol class="relative ml-2 border-l border-indigo/60">
         {items.map((h) => (
           <li class="relative">
             <span aria-hidden="true" class="point" />
@@ -35,7 +35,7 @@ const items = Astro.props.headings.filter((h) => h.depth === 2);
     width: 9px;
     height: 9px;
     border-radius: 999px;
-    border: 1.5px solid var(--color-jade);
+    border: 1.5px solid var(--color-indigo);
     background: var(--color-paper);
     transition:
       background-color 0.2s,

@@ -8,7 +8,7 @@ import { CLINIC, url } from "@/lib/site";
 /** Keep phone numbers on one line. */
 const nb = (s: string) => s.replace(/ /g, " ");
 const site = Astro.site!;
-const link = "inline-flex min-h-11 items-center text-lg text-jade-deep underline decoration-1 underline-offset-4 hover:decoration-2";
+const link = "inline-flex min-h-11 items-center text-lg text-indigo-deep underline decoration-1 underline-offset-4 hover:decoration-2";
 ---
 
 <BaseLayout
@@ -62,12 +62,12 @@ const link = "inline-flex min-h-11 items-center text-lg text-jade-deep underline
       <div class="mt-6 flex flex-wrap gap-3">
         <a
           href={CLINIC.phoneHref}
-          class="inline-flex h-12 items-center rounded-md bg-jade px-6 font-medium text-white press hover:bg-jade-deep"
+          class="inline-flex h-12 items-center rounded-md bg-indigo px-6 font-medium text-white press hover:bg-indigo-deep"
           >Κλήση στο {nb(CLINIC.phone)}</a
         >
         <a
           href={url("/fotografies/")}
-          class="inline-flex h-12 items-center rounded-md border border-jade px-6 font-medium text-jade-deep press hover:bg-mist-soft"
+          class="inline-flex h-12 items-center rounded-md border border-indigo px-6 font-medium text-indigo-deep press hover:bg-mist-soft"
           >Φωτογραφίες του ιατρείου</a
         >
       </div>

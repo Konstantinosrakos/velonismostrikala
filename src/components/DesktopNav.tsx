@@ -10,8 +10,8 @@ import {
 type Link = { href: string; label: string; current: boolean };
 
 const item =
-  "inline-flex h-10 items-center whitespace-nowrap rounded px-2.5 text-[0.94rem] text-ink transition-colors hover:bg-mist-soft hover:text-jade-deep";
-const current = "font-medium text-jade-deep underline decoration-acupoint decoration-2 underline-offset-[0.45em]";
+  "inline-flex h-10 items-center whitespace-nowrap rounded px-2.5 text-[0.94rem] text-ink transition-colors hover:bg-mist-soft hover:text-indigo-deep";
+const current = "font-medium text-indigo-deep underline decoration-acupoint decoration-2 underline-offset-[0.45em]";
 
 /** Desktop nav: specialties + key pages inline, the rest under "Περισσότερα" (shadcn NavigationMenu). */
 export default function DesktopNav({ primary, more, dividerAfter }: { primary: Link[]; more: Link[]; dividerAfter: number }) {
@@ -28,7 +28,7 @@ export default function DesktopNav({ primary, more, dividerAfter }: { primary: L
         ))}
         <NavigationMenuItem>
           <NavigationMenuTrigger
-            className={`h-10 bg-transparent px-2.5 text-[0.94rem] font-normal text-ink hover:bg-mist-soft hover:text-jade-deep data-[state=open]:bg-mist-soft ${moreActive ? current : ""}`}
+            className={`h-10 bg-transparent px-2.5 text-[0.94rem] font-normal text-ink hover:bg-mist-soft hover:text-indigo-deep data-[state=open]:bg-mist-soft ${moreActive ? current : ""}`}
           >
             Περισσότερα
           </NavigationMenuTrigger>
@@ -39,7 +39,7 @@ export default function DesktopNav({ primary, more, dividerAfter }: { primary: L
                   <NavigationMenuLink
                     href={l.href}
                     aria-current={l.current ? "page" : undefined}
-                    className={`block rounded px-3 py-2.5 text-[0.95rem] text-ink hover:bg-mist-soft ${l.current ? "font-medium text-jade-deep" : ""}`}
+                    className={`block rounded px-3 py-2.5 text-[0.95rem] text-ink hover:bg-mist-soft ${l.current ? "font-medium text-indigo-deep" : ""}`}
                   >
                     {l.label}
                   </NavigationMenuLink>

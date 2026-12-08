@@ -133,12 +133,12 @@ const person = {
             steps.map((s) => (
               <li class="relative grid pb-10 pl-9 last:pb-0 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-x-8 sm:pl-0">
                 <span aria-hidden="true" class:list={["point", s.years ? "is-dated" : "is-undated"]} />
-                <p class="pt-0.5 font-medium text-jade-deep tabular-nums sm:text-right">{s.years ?? ""}</p>
+                <p class="pt-0.5 font-medium text-indigo-deep tabular-nums sm:text-right">{s.years ?? ""}</p>
                 <div class="sm:col-start-2">
                   <h3 class="font-display text-2xl leading-snug text-ink">{s.title}</h3>
                   <p class="mt-2 max-w-[65ch] text-ink-muted text-pretty">{s.text}</p>
                   {s.link && (
-                    <a href={url(s.link.href)} class="mt-2 inline-flex min-h-11 items-center font-medium text-jade-deep underline underline-offset-4 hover:decoration-2">
+                    <a href={url(s.link.href)} class="mt-2 inline-flex min-h-11 items-center font-medium text-indigo-deep underline underline-offset-4 hover:decoration-2">
                       {s.link.label}
                     </a>
                   )}
@@ -153,9 +153,9 @@ const person = {
         <h2 id="endiaferonta" class="font-display text-4xl text-ink">Επιστημονική δραστηριότητα</h2>
         <p class="mt-5 text-lg text-pretty">
           Έχει συμμετάσχει σε πολλά συνέδρια και επιστημονικές εργασίες. Από τις επιστημονικές δραστηριότητες του ιατρού, πέραν του
-          βελονισμού, επισημαίνεται κυρίως η ενασχόλησή του με την <a href={url("/paxysarkia/")} class="text-jade-deep underline underline-offset-4 hover:decoration-2"
+          βελονισμού, επισημαίνεται κυρίως η ενασχόλησή του με την <a href={url("/paxysarkia/")} class="text-indigo-deep underline underline-offset-4 hover:decoration-2"
             >Παχυσαρκία–Διατροφή</a
-          >, την <a href={url("/arteriaki-ypertasi/")} class="text-jade-deep underline underline-offset-4 hover:decoration-2">Αρτηριακή Υπέρταση</a> και την Οστεοπόρωση.
+          >, την <a href={url("/arteriaki-ypertasi/")} class="text-indigo-deep underline underline-offset-4 hover:decoration-2">Αρτηριακή Υπέρταση</a> και την Οστεοπόρωση.
         </p>
       </section>
 
@@ -170,7 +170,7 @@ const person = {
 </BaseLayout>
 
 <style>
-  /* The meridian as a timeline: one jade line, an acupoint per step.
+  /* The meridian as a timeline: one indigo line, an acupoint per step.
      Dated steps get a filled point; undated ones a hollow point. */
   .timeline {
     --rail: 0.4rem;
@@ -187,7 +187,7 @@ const person = {
     bottom: 0.6rem;
     left: calc(var(--rail) - 0.75px);
     width: 1.5px;
-    background: var(--color-jade);
+    background: var(--color-indigo);
   }
   .point {
     position: absolute;
@@ -203,6 +203,6 @@ const person = {
   }
   .point.is-undated {
     background: var(--color-paper);
-    border: 1.5px solid var(--color-jade);
+    border: 1.5px solid var(--color-indigo);
   }
 </style>

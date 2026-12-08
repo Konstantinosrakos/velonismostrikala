@@ -7,18 +7,21 @@
 
 /*
   Design tokens: see PLAN.md §2.
-  Paper / Ink / Jade / Mist / Acupoint. Contrast checked:
-  ink 13.6:1, jade 5.8:1, acupoint 5.0:1, muted 6.7:1 on paper.
+  Palette "indigo + gold": Paper / Ink / Indigo / Mist / Acupoint (gold, like
+  the gold and silver needles of acupuncture). Contrast on paper:
+  ink 16.0:1, indigo 10.4:1, muted 7.2:1, white on indigo 11.1:1.
+  Gold is for dots, rules and the focus ring only (3.1:1 on paper,
+  3.4:1 on indigo): never use it for text.
 */
 @theme {
-  --color-paper: #f6f8f7;
-  --color-ink: #1c2b33;
-  --color-ink-muted: #4a5a62;
-  --color-jade: #2f6b5e;
-  --color-jade-deep: #23524a;
-  --color-mist: #dce6e2;
-  --color-mist-soft: #ebf1ee;
-  --color-acupoint: #c83200;
+  --color-paper: #f7f8fb;
+  --color-ink: #141b33;
+  --color-ink-muted: #4b536b;
+  --color-indigo: #27396e;
+  --color-indigo-deep: #1b2850;
+  --color-mist: #e1e5f0;
+  --color-mist-soft: #eef1f7;
+  --color-acupoint: #b8862b;
 
   --font-display: "GFS Didot", "Times New Roman", serif;
   --font-body: "Commissioner Variable", system-ui, sans-serif;
@@ -112,24 +115,24 @@
 
 /* shadcn variables mapped onto the site palette */
 :root {
-  --background: #f6f8f7;
-  --foreground: #1c2b33;
+  --background: #f7f8fb;
+  --foreground: #141b33;
   --card: #ffffff;
-  --card-foreground: #1c2b33;
+  --card-foreground: #141b33;
   --popover: #ffffff;
-  --popover-foreground: #1c2b33;
-  --primary: #2f6b5e;
+  --popover-foreground: #141b33;
+  --primary: #27396e;
   --primary-foreground: #ffffff;
-  --secondary: #dce6e2;
-  --secondary-foreground: #1c2b33;
-  --muted: #ebf1ee;
-  --muted-foreground: #4a5a62;
-  --accent: #dce6e2;
-  --accent-foreground: #1c2b33;
-  --destructive: #c83200;
-  --border: #cfdbd6;
-  --input: #cfdbd6;
-  --ring: #c83200;
+  --secondary: #e1e5f0;
+  --secondary-foreground: #141b33;
+  --muted: #eef1f7;
+  --muted-foreground: #4b536b;
+  --accent: #e1e5f0;
+  --accent-foreground: #141b33;
+  --destructive: #b42318;
+  --border: #d3d9e7;
+  --input: #d3d9e7;
+  --ring: #b8862b;
   --radius: 0.375rem;
 }
 
@@ -140,7 +143,7 @@
   html {
     @apply font-sans;
     scroll-behavior: smooth;
-    -webkit-tap-highlight-color: rgb(47 107 94 / 0.15);
+    -webkit-tap-highlight-color: rgb(39 57 110 / 0.15);
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -235,13 +238,13 @@
     margin-top: 1.6em;
   }
   .prose-med a {
-    color: var(--color-jade);
+    color: var(--color-indigo);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
   }
   .prose-med a:hover {
-    color: var(--color-jade-deep);
+    color: var(--color-indigo-deep);
     text-decoration-thickness: 2px;
   }
   .prose-med strong {
@@ -266,7 +269,7 @@
     height: 0.38em;
     border-radius: 999px;
     /* Acupoint red is reserved for meridian points, current markers and focus */
-    background: var(--color-jade);
+    background: var(--color-indigo);
   }
   .prose-med ol {
     list-style: decimal;
@@ -275,7 +278,7 @@
     margin-top: 0.4em;
   }
   .prose-med blockquote {
-    border-left: 2px solid var(--color-jade);
+    border-left: 2px solid var(--color-indigo);
     padding-left: 1em;
     color: var(--color-ink-muted);
   }

@@ -8,7 +8,7 @@ import { CLINIC } from "@/lib/site";
 
 const address = `${CLINIC.street}, ${CLINIC.city}`;
 const btn = "press inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 font-medium";
-const link = "inline-flex min-h-11 items-center text-jade-deep underline decoration-jade/40 underline-offset-4 hover:decoration-jade";
+const link = "inline-flex min-h-11 items-center text-indigo-deep underline decoration-indigo/40 underline-offset-4 hover:decoration-indigo";
 ---
 
 <section aria-labelledby="contact-strip-title" class="mt-6 max-w-prose-med rounded-lg border border-mist p-5">
@@ -39,14 +39,14 @@ const link = "inline-flex min-h-11 items-center text-jade-deep underline decorat
   </dl>
 
   <div class="mt-4 flex flex-wrap gap-2">
-    <a href={CLINIC.phoneHref} class:list={[btn, "bg-jade text-white hover:bg-jade-deep"]}
+    <a href={CLINIC.phoneHref} class:list={[btn, "bg-indigo text-white hover:bg-indigo-deep"]}
       >Κλήση<span class="sr-only"> στο {CLINIC.phone}</span></a
     >
     <a
       href={CLINIC.mapsUrl}
       target="_blank"
       rel="noopener"
-      class:list={[btn, "border border-jade text-jade-deep hover:bg-mist-soft"]}
+      class:list={[btn, "border border-indigo text-indigo-deep hover:bg-mist-soft"]}
       >Οδηγίες<span class="sr-only"> μετάβασης στο Google Maps (νέα καρτέλα)</span></a
     >
   </div>
