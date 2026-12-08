@@ -1,0 +1,84 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import MapFacade from "@/components/MapFacade.astro";
+import { breadcrumbJsonLd } from "@/lib/schema";
+import { CLINIC, url } from "@/lib/site";
+
+/** Keep phone numbers on one line. */
+const nb = (s: string) => s.replace(/ /g, " ");
+const site = Astro.site!;
+const link = "inline-flex min-h-11 items-center text-lg text-jade-deep underline decoration-1 underline-offset-4 hover:decoration-2";
+---
+
+<BaseLayout
+  title="Επικοινωνία & ιατρείο: Μιαούλη 31, Τρίκαλα | Αναγνωστόπουλος"
+  description="Ιατρείο Παθολογίας και Βελονισμού στη Μιαούλη 31, Τρίκαλα 42100. Τηλέφωνο 24310 72322, κινητό 697 793 1317. Ραντεβού κατόπιν τηλεφωνικής επικοινωνίας μαζί μας."
+  physician
+  jsonLd={[
+    breadcrumbJsonLd(site, [
+      { name: "Αρχική", path: "/" },
+      { name: "Ιατρείο & Επικοινωνία", path: "/iatreio-epikoinonia/" },
+    ]),
+  ]}
+>
+  <PageHeader
+    title="Ιατρείο & Επικοινωνία"
+    lead="Το ιατρείο βρίσκεται στη Μιαούλη 31, στο κέντρο των Τρικάλων. Ραντεβού κατόπιν τηλεφωνικής επικοινωνίας."
+  />
+
+  <div class="mx-auto grid max-w-7xl gap-12 px-5 pt-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 lg:px-8">
+    <section aria-labelledby="stoixeia">
+      <h2 id="stoixeia" class="font-display text-3xl text-ink">Στοιχεία επικοινωνίας</h2>
+      <address class="mt-6 not-italic">
+        <dl class="divide-y divide-mist border-y border-mist">
+          <div class="py-4">
+            <dt class="text-sm text-ink-muted">Διεύθυνση</dt>
+            <dd class="mt-1 text-lg">{CLINIC.street}, {CLINIC.city}&nbsp;{CLINIC.postalCode}</dd>
+          </div>
+          <div class="py-3">
+            <dt class="text-sm text-ink-muted">Τηλέφωνο ιατρείου</dt>
+            <dd><a href={CLINIC.phoneHref} class={link}>{nb(CLINIC.phone)}</a></dd>
+          </div>
+          <div class="py-3">
+            <dt class="text-sm text-ink-muted">Κινητό</dt>
+            <dd><a href={CLINIC.mobileHref} class={link}>{nb(CLINIC.mobile)}</a></dd>
+          </div>
+          <div class="py-4">
+            <dt class="text-sm text-ink-muted">Fax</dt>
+            <dd class="mt-1 text-lg tabular-nums">{nb(CLINIC.fax)}</dd>
+          </div>
+          <div class="py-3">
+            <dt class="text-sm text-ink-muted">Email</dt>
+            <dd><a href={`mailto:${CLINIC.email}`} class:list={[link, "break-all"]}>{CLINIC.email}</a></dd>
+          </div>
+        </dl>
+      </address>
+
+      <h2 class="mt-12 font-display text-3xl text-ink">Ραντεβού</h2>
+      <p class="mt-4 max-w-prose text-ink-muted">
+        Ραντεβού κατόπιν τηλεφωνικής επικοινωνίας. Καλέστε στο ιατρείο για να κανονίσετε την επίσκεψή σας.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          href={CLINIC.phoneHref}
+          class="inline-flex h-12 items-center rounded-md bg-jade px-6 font-medium text-white transition-colors hover:bg-jade-deep"
+          >Κλήση στο {nb(CLINIC.phone)}</a
+        >
+        <a
+          href={url("/fotografies/")}
+          class="inline-flex h-12 items-center rounded-md border border-jade px-6 font-medium text-jade-deep transition-colors hover:bg-mist-soft"
+          >Φωτογραφίες του ιατρείου</a
+        >
+      </div>
+    </section>
+
+    <section aria-labelledby="xartis">
+      <h2 id="xartis" class="font-display text-3xl text-ink">Πώς θα έρθετε</h2>
+      <p class="mt-4 mb-6 max-w-prose text-ink-muted">
+        {CLINIC.street}, {CLINIC.city}&nbsp;{CLINIC.postalCode}. Πατήστε «Οδηγίες» για διαδρομή από το σημείο όπου βρίσκεστε.
+      </p>
+      <MapFacade />
+    </section>
+  </div>
+</BaseLayout>

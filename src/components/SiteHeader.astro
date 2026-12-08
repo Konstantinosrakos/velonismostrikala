@@ -1,0 +1,39 @@
+---
+import { NAV, SPECIALTIES, DOCTOR, url, isCurrent } from "@/lib/site";
+import MobileNav from "@/components/MobileNav";
+import DesktopNav from "@/components/DesktopNav";
+
+const path = Astro.url.pathname;
+const link = (l: { href: string; label: string }) => ({ href: url(l.href), label: l.label, current: isCurrent(l.href, path) });
+const all = [...SPECIALTIES, ...NAV].map(link);
+
+// Desktop: specialties | contact, CV, articles | "Περισσότερα" for the rest
+const PRIMARY_EXTRA = ["/iatreio-epikoinonia/", "/viografiko/", "/arthra/"];
+const primary = [...SPECIALTIES, ...NAV.filter((n) => PRIMARY_EXTRA.includes(n.href))].map(link);
+const more = NAV.filter((n) => !PRIMARY_EXTRA.includes(n.href)).map(link);
+---
+
+<header class="sticky top-0 z-40 border-b border-mist bg-paper/92 backdrop-blur supports-[backdrop-filter]:bg-paper/80">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-3 lg:px-8">
+    <a href={url("/")} class="group flex min-w-0 items-center gap-3 py-1" aria-label="Αρχική σελίδα">
+      <!-- monogram: a needle-point on a meridian -->
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" class="shrink-0">
+        <line x1="14" y1="1" x2="14" y2="27" stroke="var(--color-jade)" stroke-width="1.5"></line>
+        <circle cx="14" cy="9" r="3.2" fill="var(--color-acupoint)"></circle>
+        <circle cx="14" cy="19" r="2.2" fill="none" stroke="var(--color-jade)" stroke-width="1.5"></circle>
+      </svg>
+      <span class="min-w-0 leading-tight">
+        <span class="block truncate font-display text-xl text-ink">{DOCTOR.honorific} {DOCTOR.shortName}</span>
+        <span class="block truncate text-xs text-ink-muted">Παθολόγος – Βελονιστής · Τρίκαλα</span>
+      </span>
+    </a>
+
+    <div class="hidden xl:block">
+      <DesktopNav client:media="(min-width: 1280px)" primary={primary} more={more} dividerAfter={SPECIALTIES.length} />
+    </div>
+
+    <div class="xl:hidden">
+      <MobileNav client:media="(max-width: 1279px)" links={all} specialtiesCount={SPECIALTIES.length} />
+    </div>
+  </div>
+</header>

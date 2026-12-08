@@ -1,0 +1,84 @@
+---
+/** Static map preview; the Google Maps iframe loads only when the visitor asks for it
+ *  (no third-party requests on page load). Without JS the preview links to Google Maps. */
+import { Image } from "astro:assets";
+import { CLINIC } from "@/lib/site";
+import preview from "@/assets/content/iatreio-epikoinonia/01.jpg";
+
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+
+const address = `${CLINIC.street}, ${CLINIC.city} ${CLINIC.postalCode}`;
+const embedSrc = `https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`;
+const btn =
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 font-medium transition-colors";
+---
+
+<div class:list={["map-facade overflow-hidden rounded-lg border border-mist bg-white", className]} data-map-facade>
+  <div class="relative aspect-[4/3] bg-mist-soft sm:aspect-[16/9]" data-map-frame>
+    <Image
+      src={preview}
+      alt={`Απόσπασμα χάρτη του κέντρου των Τρικάλων με σημάδι στο ιατρείο, ${address}`}
+      widths={[480, 800, 958]}
+      sizes="(min-width: 1024px) 55vw, 100vw"
+      class="absolute inset-0 h-full w-full object-cover object-[56%_69%]"
+    />
+  </div>
+  <div class="flex flex-wrap items-center gap-3 border-t border-mist p-4">
+    <button
+      type="button"
+      hidden
+      data-map-load
+      data-src={embedSrc}
+      data-title={`Χάρτης Google: ${address}`}
+      class:list={[btn, "bg-jade text-white hover:bg-jade-deep"]}
+    >
+      Εμφάνιση χάρτη
+    </button>
+    <a
+      href={CLINIC.mapsUrl}
+      target="_blank"
+      rel="noopener"
+      data-map-nojs
+      class:list={[btn, "bg-jade text-white hover:bg-jade-deep"]}
+      >Εμφάνιση χάρτη<span class="sr-only"> (ανοίγει το Google Maps σε νέα καρτέλα)</span></a
+    >
+    <a
+      href={CLINIC.mapsUrl}
+      target="_blank"
+      rel="noopener"
+      class:list={[btn, "border border-jade text-jade-deep hover:bg-mist-soft"]}
+      >Οδηγίες<span class="sr-only"> μετάβασης στο Google Maps (νέα καρτέλα)</span></a
+    >
+    <p class="w-full text-sm text-ink-muted" data-map-note>Ο διαδραστικός χάρτης φορτώνεται από την Google μόνο αν τον ζητήσετε.</p>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-map-facade]").forEach((root) => {
+    const button = root.querySelector<HTMLButtonElement>("[data-map-load]");
+    const frame = root.querySelector<HTMLElement>("[data-map-frame]");
+    if (!button || !frame) return;
+    root.querySelector("[data-map-nojs]")?.remove();
+    button.hidden = false;
+    button.addEventListener(
+      "click",
+      () => {
+        const iframe = document.createElement("iframe");
+        iframe.src = button.dataset.src!;
+        iframe.title = button.dataset.title!;
+        iframe.loading = "lazy";
+        iframe.referrerPolicy = "no-referrer-when-downgrade";
+        iframe.allowFullscreen = true;
+        iframe.className = "absolute inset-0 h-full w-full border-0";
+        frame.replaceChildren(iframe);
+        root.querySelector("[data-map-note]")?.remove();
+        button.remove();
+        iframe.focus();
+      },
+      { once: true },
+    );
+  });
+</script>

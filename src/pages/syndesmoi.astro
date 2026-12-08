@@ -1,0 +1,62 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import { breadcrumbJsonLd } from "@/lib/schema";
+
+const links = [
+  {
+    name: "Ελληνική Ιατρική Εταιρεία Παχυσαρκίας",
+    abbr: "ΕΙΕΠ",
+    href: "https://eiep.gr/",
+    domain: "eiep.gr",
+    text: "Η Ελληνική Ιατρική Εταιρεία Παχυσαρκίας (ΕΙΕΠ) είναι επιστημονικό σωματείο μη κερδοσκοπικού χαρακτήρα. Τα μέλη της εταιρείας είναι γιατροί διαφόρων ειδικοτήτων (Παθολόγοι, Ενδοκρινολόγοι, Γενικοί Γιατροί κ.λπ.), Διαιτολόγοι–Διατροφολόγοι αλλά και άλλοι επιστήμονες που το αντικείμενό τους άπτεται του θέματος της παχυσαρκίας.",
+  },
+  {
+    name: "Ελληνικό Ίδρυμα Οστεοπόρωσης",
+    abbr: "ΕΛ.Ι.ΟΣ.",
+    href: "https://heliost.gr/el/",
+    domain: "heliost.gr",
+    text: "Το Ελληνικό Ίδρυμα Οστεοπόρωσης (ΕΛ.Ι.ΟΣ.) είναι ένα μη κερδοσκοπικού χαρακτήρα επιστημονικό σωματείο που αποβλέπει στην πρόληψη και καλύτερη αντιμετώπιση των μεταβολικών νοσημάτων των οστών μέσω της συνεχούς εκπαίδευσης των Ελλήνων ιατρών.",
+  },
+];
+const site = Astro.site!;
+---
+
+<BaseLayout
+  title="Χρήσιμοι σύνδεσμοι για παχυσαρκία και οστεοπόρωση | Τρίκαλα"
+  description="Χρήσιμοι σύνδεσμοι από το ιατρείο του Dr. Π. Αναγνωστόπουλου: Ελληνική Ιατρική Εταιρεία Παχυσαρκίας (ΕΙΕΠ) και Ελληνικό Ίδρυμα Οστεοπόρωσης (ΕΛ.Ι.ΟΣ.)."
+  jsonLd={[
+    breadcrumbJsonLd(site, [
+      { name: "Αρχική", path: "/" },
+      { name: "Χρήσιμοι Σύνδεσμοι", path: "/syndesmoi/" },
+    ]),
+  ]}
+>
+  <PageHeader title="Χρήσιμοι Σύνδεσμοι" lead="Επιστημονικοί φορείς για την παχυσαρκία και την οστεοπόρωση, στους οποίους είναι μέλος ο γιατρός." />
+
+  <div class="mx-auto max-w-7xl px-5 pt-12 lg:px-8">
+    <ul class="max-w-3xl divide-y divide-mist border-y border-mist">
+      {
+        links.map((l) => (
+          <li class="py-8">
+            <h2 class="font-display text-3xl leading-tight text-ink">
+              <a
+                href={l.href}
+                target="_blank"
+                rel="noopener"
+                class="decoration-acupoint decoration-2 underline-offset-[0.25em] hover:underline"
+              >
+                {l.name}
+                <span class="sr-only"> (νέα καρτέλα)</span>
+              </a>
+            </h2>
+            <p class="mt-1 text-sm text-jade-deep">
+              {l.abbr} · {l.domain}
+            </p>
+            <p class="mt-4 text-ink-muted text-pretty">{l.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>

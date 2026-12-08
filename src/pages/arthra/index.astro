@@ -1,0 +1,65 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { breadcrumbJsonLd } from "@/lib/schema";
+import { url } from "@/lib/site";
+
+const all = (await getCollection("articles")).sort((a, b) => a.data.order - b.data.order);
+const categories = [...new Set(all.map((a) => a.data.category))];
+const site = Astro.site!;
+---
+
+<BaseLayout
+  title="Άρθρα για τον βελονισμό και την υγεία | Dr. Π. Αναγνωστόπουλος"
+  description="Άρθρα του παθολόγου–βελονιστή Π. Αναγνωστόπουλου για τον βελονισμό, την Παραδοσιακή Κινεζική Ιατρική, το κάπνισμα, την παχυσαρκία και την ιστορία του βελονισμού."
+  jsonLd={[breadcrumbJsonLd(site, [{ name: "Αρχική", path: "/" }, { name: "Άρθρα", path: "/arthra/" }])]}
+>
+  <PageHeader
+    title="Άρθρα"
+    lead="Ενημερωτικά κείμενα για ασθενείς: τι είναι ο βελονισμός, σε ποιες παθήσεις εφαρμόζεται και πώς τον βλέπει η Παραδοσιακή Κινεζική Ιατρική."
+  >
+    <nav aria-label="Κατηγορίες" class="mt-8">
+      <ul class="flex flex-wrap gap-2">
+        {
+          categories.map((c) => (
+            <li>
+              <a href={`#${encodeURIComponent(c)}`} class="inline-flex h-10 items-center rounded-full border border-mist bg-white px-4 text-sm hover:border-jade">
+                {c}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </PageHeader>
+
+  <div class="mx-auto max-w-7xl space-y-16 px-5 pt-14 lg:px-8">
+    {
+      categories.map((c) => (
+        <section aria-labelledby={c}>
+          <h2 id={c} class="font-display text-3xl text-ink">
+            {c}
+          </h2>
+          <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {all
+              .filter((a) => a.data.category === c)
+              .map((a) => (
+                <li>
+                  <a href={url(`/arthra/${a.id}/`)} class="group block h-full rounded-xl">
+                    <Card className="h-full ring-0 border border-mist transition-colors group-hover:border-jade">
+                      <CardHeader>
+                        <CardTitle className="font-display text-2xl leading-snug font-normal text-ink">{a.data.title}</CardTitle>
+                        {a.data.description && <CardDescription className="line-clamp-3 text-base text-ink-muted">{a.data.description}</CardDescription>}
+                      </CardHeader>
+                    </Card>
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

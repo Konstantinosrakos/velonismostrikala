@@ -1,0 +1,35 @@
+---
+import { Image } from "astro:assets";
+import portrait from "@/assets/site/portrait.jpg";
+import { DOCTOR, dateFmt, url } from "@/lib/site";
+
+interface Props {
+  updated: Date;
+  reviewed?: Date;
+}
+const { updated, reviewed } = Astro.props;
+---
+
+<aside class="mt-14 flex max-w-[68ch] gap-4 rounded-lg border border-mist bg-white p-5" aria-label="Συντάκτης">
+  <Image src={portrait} alt="" width={72} height={72} class="size-16 shrink-0 rounded-full object-cover object-top" />
+  <div class="min-w-0 text-[0.95rem]">
+    <p>
+      Συντάκτης:
+      <a class="font-medium text-jade-deep underline-offset-4 hover:underline" href={url("/viografiko/")}>
+        {DOCTOR.honorific} {DOCTOR.name}</a
+      >
+    </p>
+    <p class="text-ink-muted">{DOCTOR.specialty}, μετεκπαίδευση στον ιατρικό και κινεζικό βελονισμό.</p>
+    <p class="mt-2 text-sm text-ink-muted">
+      Τελευταία ενημέρωση: <time datetime={updated.toISOString().slice(0, 10)}>{dateFmt.format(updated)}</time>
+      {
+        reviewed && (
+          <>
+            {" "}
+            · Ιατρικός έλεγχος: <time datetime={reviewed.toISOString().slice(0, 10)}>{dateFmt.format(reviewed)}</time>
+          </>
+        )
+      }
+    </p>
+  </div>
+</aside>

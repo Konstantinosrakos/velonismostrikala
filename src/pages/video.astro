@@ -1,0 +1,60 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import YouTubeFacade from "@/components/YouTubeFacade.astro";
+import { breadcrumbJsonLd, physicianId } from "@/lib/schema";
+import { url } from "@/lib/site";
+
+const VIDEO_ID = "1rFgcHsxel8";
+/** Title as published on YouTube (oEmbed). */
+const VIDEO_TITLE = "Συνεδρία βελονισμού – Π. Αναγνωστόπουλος";
+const site = Astro.site!;
+
+const videoLd = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: VIDEO_TITLE,
+  description: "Βίντεο από το ιατρείο παθολογίας και βελονισμού του Dr. Π. Αναγνωστόπουλου στα Τρίκαλα: συνεδρία βελονισμού.",
+  thumbnailUrl: `https://i.ytimg.com/vi/${VIDEO_ID}/hqdefault.jpg`,
+  uploadDate: "2018-05-10T04:57:00-07:00",
+  duration: "PT11M30S",
+  contentUrl: `https://www.youtube.com/watch?v=${VIDEO_ID}`,
+  embedUrl: `https://www.youtube-nocookie.com/embed/${VIDEO_ID}`,
+  inLanguage: "el",
+  publisher: { "@id": physicianId(site) },
+};
+---
+
+<BaseLayout
+  title="Βίντεο: συνεδρία βελονισμού στα Τρίκαλα | Π. Αναγνωστόπουλος"
+  description="Βίντεο από το ιατρείο του Dr. Παναγιώτη Αναγνωστόπουλου, Παθολόγου–Βελονιστή στα Τρίκαλα: δείτε πώς γίνεται μια συνεδρία βελονισμού μέσα στο ιατρείο μας."
+  jsonLd={[
+    videoLd,
+    breadcrumbJsonLd(site, [
+      { name: "Αρχική", path: "/" },
+      { name: "Βίντεο", path: "/video/" },
+    ]),
+  ]}
+>
+  <PageHeader title="Βίντεο" lead="Βίντεο από το ιατρείο: μια συνεδρία βελονισμού με τον Dr. Π. Αναγνωστόπουλο." />
+
+  <div class="mx-auto max-w-7xl px-5 pt-12 lg:px-8">
+    <figure class="max-w-4xl">
+      <YouTubeFacade id={VIDEO_ID} title={VIDEO_TITLE} eager />
+      <figcaption class="mt-4 text-ink-muted">
+        «{VIDEO_TITLE}», διάρκεια 11:30. Το βίντεο φορτώνεται από το YouTube όταν πατήσετε αναπαραγωγή.{" "}
+        <a
+          href={`https://www.youtube.com/watch?v=${VIDEO_ID}`}
+          target="_blank"
+          rel="noopener"
+          class="text-jade-deep underline underline-offset-4 hover:decoration-2">Άνοιγμα στο YouTube<span class="sr-only"> (νέα καρτέλα)</span></a
+        >
+      </figcaption>
+    </figure>
+
+    <p class="mt-12 max-w-2xl text-lg text-pretty">
+      Διαβάστε περισσότερα για το <a href={url("/velonismos/")} class="text-jade-deep underline underline-offset-4 hover:decoration-2">πώς λειτουργεί ο βελονισμός</a> και{" "}
+      <a href={url("/iatreio-epikoinonia/")} class="text-jade-deep underline underline-offset-4 hover:decoration-2">κλείστε ραντεβού</a> στο ιατρείο.
+    </p>
+  </div>
+</BaseLayout>

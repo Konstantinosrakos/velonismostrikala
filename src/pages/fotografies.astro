@@ -1,0 +1,106 @@
+---
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import Gallery, { type GalleryPhoto, type Rendition } from "@/components/Gallery";
+import { breadcrumbJsonLd } from "@/lib/schema";
+import { url } from "@/lib/site";
+import p1 from "@/assets/content/fotografies/01.jpg";
+import p2 from "@/assets/content/fotografies/02.jpg";
+import p3 from "@/assets/content/fotografies/03.jpg";
+import p4 from "@/assets/content/fotografies/04.jpg";
+import p5 from "@/assets/content/fotografies/05.jpg";
+import p6 from "@/assets/content/fotografies/06.jpg";
+import p7 from "@/assets/content/fotografies/07.jpg";
+import p8 from "@/assets/content/fotografies/08.jpg";
+
+const source: { img: ImageMetadata; caption: string; alt: string }[] = [
+  {
+    img: p1,
+    caption: "Γραφείο Γραμματείας",
+    alt: "Ο χώρος της γραμματείας: γραφείο με οθόνη και εκτυπωτή, δερμάτινη πολυθρόνα και στο βάθος η πόρτα του ιατρείου",
+  },
+  {
+    img: p2,
+    caption: "Αίθουσα Αναμονής",
+    alt: "Η αίθουσα αναμονής με μαύρους δερμάτινους καναπέδες, τραπεζάκι με εφημερίδες και πινακίδα με τις παθήσεις που αντιμετωπίζει ο θεραπευτικός βελονισμός",
+  },
+  {
+    img: p3,
+    caption: "Αίθουσα Αναμονής",
+    alt: "Γωνία της αίθουσας αναμονής με δερμάτινους καναπέδες, φυτό, φωτιστικό δαπέδου και πίνακα ζωγραφικής σε κόκκινο τοίχο",
+  },
+  {
+    img: p4,
+    caption: "Αίθουσα Βελονισμού",
+    alt: "Η αίθουσα θεραπευτικού και αισθητικού βελονισμού με δύο κρεβάτια θεραπείας, χάρτη σημείων βελονισμού και πιστοποιητικά στους τοίχους",
+  },
+  {
+    img: p5,
+    caption: "Αίθουσα Βελονισμού",
+    alt: "Ασθενής ξαπλωμένη μπρούμυτα σε κρεβάτι θεραπείας κατά τη διάρκεια συνεδρίας βελονισμού, με βελόνες στην πλάτη",
+  },
+  {
+    img: p6,
+    caption: "Αίθουσα Βελονισμού",
+    alt: "Ο Dr. Αναγνωστόπουλος τοποθετεί βελόνα στον ώμο ασθενούς, μπροστά σε χάρτες με τα σημεία βελονισμού",
+  },
+  {
+    img: p7,
+    caption: "Γραφείο Ιατρείου",
+    alt: "Ο Dr. Αναγνωστόπουλος με ιατρική μπλούζα γράφει στο γραφείο του, με βιβλιοθήκη ιατρικών βιβλίων πίσω του",
+  },
+  {
+    img: p8,
+    caption: "Γραφείο Ιατρείου",
+    alt: "Το εξεταστικό κρεβάτι του ιατρείου, με πιεσόμετρο σε τροχήλατη βάση και βιβλιοθήκη στο πλάι",
+  },
+];
+
+async function rendition(img: ImageMetadata, widths: number[]): Promise<Rendition> {
+  const r = await getImage({ src: img, widths, format: "webp" });
+  return {
+    src: r.src,
+    srcset: r.srcSet.attribute,
+    width: Number(r.attributes.width ?? img.width),
+    height: Number(r.attributes.height ?? img.height),
+  };
+}
+
+const photos: GalleryPhoto[] = await Promise.all(
+  source.map(async ({ img, caption, alt }) => ({
+    caption,
+    alt,
+    thumb: await rendition(img, [400, 640, 960]),
+    full: await rendition(img, [800, 1280]),
+  })),
+);
+
+const site = Astro.site!;
+---
+
+<BaseLayout
+  title="Φωτογραφίες του ιατρείου στα Τρίκαλα | Dr. Αναγνωστόπουλος"
+  description="Φωτογραφίες από το ιατρείο παθολογίας και βελονισμού του Dr. Π. Αναγνωστόπουλου στη Μιαούλη 31, Τρίκαλα: γραμματεία, αναμονή, αίθουσα βελονισμού και γραφείο."
+  image={p4}
+  jsonLd={[
+    breadcrumbJsonLd(site, [
+      { name: "Αρχική", path: "/" },
+      { name: "Φωτογραφίες", path: "/fotografies/" },
+    ]),
+  ]}
+>
+  <PageHeader
+    title="Φωτογραφίες"
+    lead="Οι χώροι του ιατρείου στη Μιαούλη 31, στο κέντρο των Τρικάλων. Επιλέξτε μια φωτογραφία για να τη δείτε σε μεγέθυνση."
+  />
+  <div class="mx-auto max-w-7xl px-5 pt-12 lg:px-8">
+    <Gallery client:visible photos={photos} />
+    <p class="mt-16 max-w-2xl text-ink-muted">
+      Θέλετε να κλείσετε ραντεβού; Δείτε τα <a href={url("/iatreio-epikoinonia/")} class="text-jade-deep underline underline-offset-4 hover:decoration-2"
+        >στοιχεία επικοινωνίας και τον χάρτη</a
+      >.
+    </p>
+  </div>
+</BaseLayout>

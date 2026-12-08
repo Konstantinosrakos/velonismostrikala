@@ -1,0 +1,85 @@
+---
+/** The signature element: a jade meridian line with acupoints for each section.
+ *  The current section's point fills red as you scroll (progressive enhancement). */
+interface Props {
+  headings: { depth: number; slug: string; text: string }[];
+}
+const items = Astro.props.headings.filter((h) => h.depth === 2);
+---
+
+{
+  items.length > 2 && (
+    <nav aria-labelledby="toc-title" class="meridian-toc">
+      <p id="toc-title" class="mb-3 text-sm text-ink-muted">
+        Σε αυτή τη σελίδα
+      </p>
+      <ol class="relative border-l border-jade/60">
+        {items.map((h) => (
+          <li class="relative">
+            <span aria-hidden="true" class="point" />
+            <a href={`#${h.slug}`} class="block py-1.5 pl-5 text-[0.95rem] leading-snug text-ink-muted hover:text-ink">
+              {h.text}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
+
+<style>
+  .point {
+    position: absolute;
+    left: -5px;
+    top: 0.95em;
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-jade);
+    background: var(--color-paper);
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      transform 0.2s;
+  }
+  li.is-current .point {
+    background: var(--color-acupoint);
+    border-color: var(--color-acupoint);
+    transform: scale(1.25);
+  }
+  li.is-current a {
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .point {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const nav = document.querySelector(".meridian-toc");
+  if (nav && "IntersectionObserver" in window) {
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>("a[href^='#']")];
+    const byId = new Map(links.map((a) => [decodeURIComponent(a.hash.slice(1)), a.parentElement!]));
+    const targets = [...byId.keys()].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const visible = new Set<string>();
+    const update = () => {
+      const first = targets.find((t) => visible.has(t.id)) ?? null;
+      if (!first) return;
+      byId.forEach((li, id) => {
+        li.classList.toggle("is-current", id === first.id);
+        li.querySelector("a")?.toggleAttribute("aria-current", id === first.id);
+      });
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id)));
+        update();
+      },
+      { rootMargin: "-15% 0px -70% 0px" },
+    );
+    targets.forEach((t) => io.observe(t));
+  }
+</script>

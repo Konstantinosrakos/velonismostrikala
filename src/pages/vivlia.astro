@@ -1,0 +1,177 @@
+---
+import { Image, getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import FlipsnackFacade from "@/components/FlipsnackFacade.astro";
+import { Card, CardContent } from "@/components/ui/card";
+import { breadcrumbJsonLd, personId } from "@/lib/schema";
+import { url } from "@/lib/site";
+import cover1 from "@/assets/content/vivlia/01.jpg";
+import cover2 from "@/assets/content/vivlia/02.jpg";
+import cover3 from "@/assets/content/vivlia/03.jpg";
+
+type Book = {
+  id: string;
+  title: string;
+  year: string;
+  publisher: string;
+  cover: ImageMetadata;
+  coverAlt: string;
+  text: string[];
+  buy: { href: string; label: string }[];
+  /** Original Flipsnack embed. The old page listed the three previews in the same order as the books. */
+  flipsnack: string;
+};
+
+const books: Book[] = [
+  {
+    id: "pathologia",
+    title: "Παθολογία – Βασικές Γνώσεις στην Κλινική Πράξη",
+    year: "2023",
+    publisher: "Ροτόντα",
+    cover: cover1,
+    coverAlt: "Εξώφυλλο του βιβλίου «Παθολογία – Βασικές Γνώσεις στην Κλινική Πράξη»: στηθοσκόπιο σε μπλε φόντο",
+    text: [
+      "Το βιβλίο αυτό περιέχει ολόκληρη τη θεματολογία της Παθολογίας. Χαρακτηρίζεται από απλότητα και μεθοδικότητα, με τις απαραίτητες ταξινομήσεις των παθήσεων, καθώς και με εικονογράφηση (πίνακες/σχήματα) με σκοπό να προσδίδει μία πρακτική βοήθεια στην καθημερινή πράξη των ιατρών.",
+      "Προσπάθησα, έτσι, να προσθέσω και εγώ ένα μικρό λιθαράκι με την ελπίδα να βοηθήσω τους νέους ιατρούς να έχουν τις γνώσεις τους απλουστευμένες και συγκεντρωμένες, ώστε να μπορούν να βαδίζουν με διαγνωστική σκέψη, η οποία είναι η πλέον απαραίτητη για την ορθή άσκηση του ρόλου τους. Απευθύνεται σε φοιτητές Ιατρικής, ειδικευόμενους ιατρούς Παθολογίας, αλλά και Παθολόγους που θα επιθυμούσαν ένα σύγγραμμα με συγκεντρωμένες γνώσεις.",
+    ],
+    buy: [{ href: "https://www.ipokratis.gr/", label: "Ιατρικές Εκδόσεις – Βιβλιοπωλείο «Ιπποκράτης»" }],
+    flipsnack: "https://player.flipsnack.com?hash=RjVFRTk5NkJEQzkrYzN3dDY2YWppcQ==",
+  },
+  {
+    id: "epeigousa-iatriki",
+    title: "Επείγουσα Ιατρική",
+    year: "2018",
+    publisher: "Ροτόντα",
+    cover: cover2,
+    coverAlt: "Εξώφυλλο του βιβλίου «Επείγουσα Ιατρική»: καρδιογράφημα και χέρια που κάνουν καρδιοπνευμονική αναζωογόνηση",
+    text: [
+      "Το βιβλίο αυτό χαρακτηρίζεται από απλότητα και μεθοδικότητα με σκοπό να μπορεί να το διαβάσει και να το χρησιμοποιήσει άμεσα κάθε νέος ιατρός ή ιατρός επειγόντων περιστατικών.",
+      "Είναι πρακτικό και συνοπτικό, παρέχοντας συγκεντρωμένη γνώση στους ιατρούς που απευθύνεται, ώστε να ενεργήσουν με ασφάλεια, τόσο για τον εαυτό τους, όσο και για τον ασθενή. Απευθύνεται σε αγροτικούς ιατρούς (που ασκούν την ιατρική σε απομακρυσμένες περιοχές), σε ειδικευόμενους, σε νέους ιατρούς, αλλά και σε ιατρούς των Τ.Ε.Π.",
+      "Οι γνώσεις που παρατίθενται είναι κυρίως μέσα από τη σπουδή και την ενασχόληση του συγγραφέα με την Επείγουσα Ιατρική.",
+    ],
+    buy: [{ href: "https://www.ipokratis.gr/", label: "Ιατρικές Εκδόσεις – Βιβλιοπωλείο «Ιπποκράτης»" }],
+    flipsnack: "https://cdn.flipsnack.com/widget/v2/widget.html?hash=fvcfvsyy9&bgcolor=EEEEEE&t=1538571780",
+  },
+  {
+    id: "arteriaki-ypertasi",
+    title: "Αρτηριακή Υπέρταση",
+    year: "2009",
+    publisher: "Ζανδές",
+    cover: cover3,
+    coverAlt: "Εξώφυλλο του βιβλίου «Αρτηριακή Υπέρταση» σε μωβ και μπλε τόνους",
+    text: [
+      "Σκοπός του βιβλίου είναι να ενημερωθεί ο Έλληνας ιατρός με περιεκτικό και πρακτικό τρόπο, για όλα τα συσχετιζόμενα με την αρτηριακή υπέρταση.",
+      "Το βιβλίο είναι ευνόητο και επιστημονικώς ενημερωμένο και τεκμηριωμένο. Απευθύνεται σε νέους κυρίως ιατρούς οι οποίοι βρίσκονται στην αρχή της καριέρας τους για να τους βοηθήσει στην καθημερινή άσκηση της ιατρικής.",
+      "Φέρει καταγεγραμμένη κυρίως την εμπειρία του συγγραφέα, που ασκεί επίσης ιατρική σε πρωτοβάθμιο επίπεδο και ο οποίος χρησιμοποιεί αλγορίθμους και τυποποιημένα βήματα που θα αποτελέσουν την πεπατημένη για ασφαλή χειρισμό ενός υπερτασικού ασθενή.",
+    ],
+    buy: [
+      {
+        href: "https://www.parisianouj.gr/index.php?target=products&product_id=30502",
+        label: "Ιατρικές Εκδόσεις Γιάννης Β. Παρισιάνος",
+      },
+    ],
+    flipsnack: "https://cdn.flipsnack.com/widget/v2/widget.html?hash=f13f2mffh&bgcolor=EEEEEE&t=1538578171",
+  },
+];
+
+const site = Astro.site!;
+const pageUrl = new URL(url("/vivlia/"), site).href;
+const bookLd = await Promise.all(
+  books.map(async (b) => {
+    const img = await getImage({ src: b.cover, width: Math.min(600, b.cover.width), format: "jpg" });
+    return {
+      "@context": "https://schema.org",
+      "@type": "Book",
+      "@id": `${pageUrl}#${b.id}`,
+      url: `${pageUrl}#${b.id}`,
+      name: b.title,
+      author: { "@id": personId(site) },
+      publisher: { "@type": "Organization", name: `Εκδόσεις ${b.publisher}` },
+      datePublished: b.year,
+      inLanguage: "el",
+      image: new URL(img.src, site).href,
+      description: b.text[0],
+    };
+  }),
+);
+---
+
+<BaseLayout
+  title="Βιβλία του Dr. Π. Αναγνωστόπουλου: Παθολογία, Υπέρταση"
+  description="Τα βιβλία του παθολόγου Π. Αναγνωστόπουλου: «Παθολογία – Βασικές Γνώσεις στην Κλινική Πράξη» (2023), «Επείγουσα Ιατρική» (2018), «Αρτηριακή Υπέρταση» (2009)."
+  image={cover1}
+  jsonLd={[
+    ...bookLd,
+    breadcrumbJsonLd(site, [
+      { name: "Αρχική", path: "/" },
+      { name: "Βιβλία", path: "/vivlia/" },
+    ]),
+  ]}
+>
+  <PageHeader
+    title="Βιβλία"
+    lead="Στη συγγραφική δραστηριότητα του ιατρού περιλαμβάνονται τρία βιβλία, γραμμένα για νέους ιατρούς, ειδικευόμενους και φοιτητές Ιατρικής."
+  />
+
+  <ol class="mx-auto max-w-7xl space-y-8 px-5 pt-12 lg:px-8">
+    {
+      books.map((b, i) => (
+        <li id={b.id}>
+          <Card className="gap-0 border border-mist py-0 text-base ring-0">
+            <CardContent className="grid gap-8 p-6 md:grid-cols-[13rem_minmax(0,1fr)] md:p-8 lg:gap-12">
+              <Image
+                src={b.cover}
+                alt={b.coverAlt}
+                widths={[b.cover.width > 416 ? 416 : b.cover.width, 208].filter((w, j, a) => a.indexOf(w) === j)}
+                sizes="208px"
+                class="h-auto w-[160px] self-start rounded-sm border border-mist md:w-[208px]"
+                loading={i === 0 ? "eager" : "lazy"}
+              />
+              <div class="min-w-0">
+                <h2 class="font-display text-3xl leading-tight text-ink lg:text-4xl">«{b.title}»</h2>
+                <dl class="mt-4 flex flex-wrap gap-x-8 gap-y-1 text-base">
+                  <div class="flex gap-2">
+                    <dt class="text-ink-muted">Έκδοση:</dt>
+                    <dd class="tabular-nums">{b.year}</dd>
+                  </div>
+                  <div class="flex gap-2">
+                    <dt class="text-ink-muted">Εκδότης:</dt>
+                    <dd>{b.publisher}</dd>
+                  </div>
+                </dl>
+                <div class="mt-6 max-w-[68ch] space-y-4 text-[1.0625rem] text-pretty">
+                  {b.text.map((t) => (
+                    <p>{t}</p>
+                  ))}
+                </div>
+                <div class="mt-6 border-t border-mist pt-5">
+                  <p class="text-sm text-ink-muted">Βρείτε το βιβλίο online</p>
+                  <ul class="mt-1">
+                    {b.buy.map((l) => (
+                      <li>
+                        <a
+                          href={l.href}
+                          target="_blank"
+                          rel="noopener"
+                          class="inline-flex min-h-11 items-center font-medium text-jade-deep underline underline-offset-4 hover:decoration-2"
+                        >
+                          {l.label}
+                          <span class="sr-only"> (νέα καρτέλα)</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div class="mt-5">
+                  <FlipsnackFacade src={b.flipsnack} title={b.title} />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </li>
+      ))
+    }
+  </ol>
+</BaseLayout>

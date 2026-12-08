@@ -1,0 +1,62 @@
+---
+import { getCollection, render } from "astro:content";
+import { Image } from "astro:assets";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import AuthorBox from "@/components/AuthorBox.astro";
+import MeridianToc from "@/components/MeridianToc.astro";
+import { breadcrumbJsonLd, medicalPageJsonLd, personJsonLd } from "@/lib/schema";
+
+export async function getStaticPaths() {
+  const hubs = await getCollection("hubs");
+  return hubs.map((entry) => ({ params: { hub: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+const path = `/${entry.id}/`;
+const site = Astro.site!;
+---
+
+<BaseLayout
+  title={d.seoTitle ?? `${d.title} στα Τρίκαλα | Dr. Π. Αναγνωστόπουλος`}
+  description={d.description}
+  image={d.cover}
+  jsonLd={[
+    medicalPageJsonLd(site, { title: d.title, description: d.description, path, published: d.published, updated: d.updated, reviewed: d.reviewed }),
+    personJsonLd(site),
+    breadcrumbJsonLd(site, [
+      { name: "Αρχική", path: "/" },
+      { name: d.title, path },
+    ]),
+  ]}
+>
+  <article>
+    <PageHeader title={d.title} lead={d.lead} />
+    <div class="mx-auto mt-10 grid max-w-7xl gap-10 px-5 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16 lg:px-8">
+      <div class="lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto">
+        <MeridianToc headings={headings} />
+      </div>
+      <div class="min-w-0">
+        {
+          d.cover && (
+            <Image
+              src={d.cover}
+              alt={d.coverAlt ?? ""}
+              widths={[480, 768, 1100]}
+              sizes="(min-width: 1024px) 68ch, 100vw"
+              class="mb-10 aspect-[16/9] w-full max-w-[68ch] rounded-lg object-cover"
+              fetchpriority="high"
+              loading="eager"
+            />
+          )
+        }
+        <div class="prose-med">
+          <Content />
+        </div>
+        <AuthorBox updated={d.updated} reviewed={d.reviewed} />
+      </div>
+    </div>
+  </article>
+</BaseLayout>

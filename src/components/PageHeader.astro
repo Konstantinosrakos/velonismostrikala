@@ -1,0 +1,42 @@
+---
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import { url } from "@/lib/site";
+
+interface Props {
+  title: string;
+  lead?: string;
+  /** Trail without "Αρχική" and without the current page. */
+  trail?: { name: string; path: string }[];
+}
+const { title, lead, trail = [] } = Astro.props;
+---
+
+<div class="mx-auto max-w-7xl px-5 pt-8 lg:px-8 lg:pt-12">
+  <Breadcrumb>
+    <BreadcrumbList className="text-sm text-ink-muted">
+      <BreadcrumbItem><BreadcrumbLink href={url("/")}>Αρχική</BreadcrumbLink></BreadcrumbItem>
+      {
+        trail.map((t) => (
+          <Fragment>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href={url(t.path)}>{t.name}</BreadcrumbLink>
+            </BreadcrumbItem>
+          </Fragment>
+        ))
+      }
+      <BreadcrumbSeparator />
+      <BreadcrumbItem><BreadcrumbPage className="text-ink">{title}</BreadcrumbPage></BreadcrumbItem>
+    </BreadcrumbList>
+  </Breadcrumb>
+  <h1 class="mt-6 max-w-4xl font-display text-display text-ink">{title}</h1>
+  {lead && <p class="mt-5 max-w-2xl text-lg text-ink-muted text-pretty">{lead}</p>}
+  <slot />
+</div>

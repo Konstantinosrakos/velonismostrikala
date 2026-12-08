@@ -1,0 +1,208 @@
+---
+import { Image, getImage } from "astro:assets";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import { breadcrumbJsonLd, personJsonLd } from "@/lib/schema";
+import { DOCTOR, url } from "@/lib/site";
+import photo from "@/assets/content/viografiko/01.jpg";
+
+/** Merged from the "Βιογραφικό" and the orphan "Πλήρες Βιογραφικό" pages, in the doctor's wording. */
+type Step = { years?: string; title: string; text: string; link?: { href: string; label: string } };
+const steps: Step[] = [
+  {
+    title: "Σπουδές",
+    text: "Γεννήθηκε στα Τρίκαλα και σπούδασε Ιατρική στο Αριστοτέλειο Πανεπιστήμιο Θεσσαλονίκης.",
+  },
+  {
+    years: "1999",
+    title: "Ειδικότητα Εσωτερικής Παθολογίας",
+    text: "Έκανε 5 χρόνια ειδικότητα στην Εσωτερική Παθολογία (σε νοσοκομεία της Θεσσαλονίκης), λαμβάνοντας τον τίτλο της Ειδικότητας Παθολόγου στις 16 Δεκεμβρίου 1999.",
+  },
+  {
+    title: "Επείγουσα Προνοσοκομειακή Ιατρική και ΕΣΥ",
+    text: "Στη συνέχεια, μετεκπαιδεύτηκε για 1 χρόνο στην Επείγουσα Προνοσοκομειακή Ιατρική και υπηρέτησε, για μικρό χρονικό διάστημα, ως Επιμελητής Βʹ στο Εθνικό Σύστημα Υγείας.",
+  },
+  {
+    years: "2002–2006",
+    title: "Ιατρικός Βελονισμός",
+    text: "Η ενασχόλησή του με τον βελονισμό ξεκίνησε το 2002, όταν εκπαιδεύτηκε στον Ιατρικό Βελονισμό αρχικά στο Ερευνητικό Μετεκπαιδευτικό Ινστιτούτο Βελονισμού (2002–2004) στη Θεσσαλονίκη και μετέπειτα στο Διεθνές Μετεκπαιδευτικό Κέντρο Βελονισμού (2004–2006) στην Αθήνα. Παρακολούθησε επιπλέον των βασικών σπουδών πολλαπλά σεμινάρια και συνέδρια πάνω στον βελονισμό, καθώς επίσης ένα έτος στη Σχολή Βελονισμού του καθηγητή κ. Μιλτιάδη Καράβη, αποκτώντας γνώσεις τόσο από τον ίδιο όσο και από τον καθηγητή κ. Χρήστο Ζαχαριάδη.",
+  },
+  {
+    years: "2004",
+    title: "Ιατρείο στα Τρίκαλα",
+    text: "Διατηρεί ιατρείο στα Τρίκαλα, όπου ασκεί την κλασική ιατρική παράλληλα με τον Παραδοσιακό Κινέζικο Βελονισμό, από το 2004 έως και σήμερα.",
+    link: { href: "/iatreio-epikoinonia/", label: "Το ιατρείο" },
+  },
+  {
+    years: "2004–2005",
+    title: "Ωτοβελονισμός",
+    text: "Εκπαιδεύτηκε στον Ωτοβελονισμό παρακολουθώντας τα σεμινάρια του Γάλλου καθηγητή ωτοβελονισμού Dr. Raphael Nogier.",
+  },
+  {
+    years: "2005–2006",
+    title: "Αρτηριακή Υπέρταση",
+    text: "Εκπαιδεύτηκε στην Αρτηριακή Υπέρταση στην Αʹ Προπαιδευτική Παθολογική Κλινική του Πανεπιστημιακού Νοσοκομείου ΑΧΕΠΑ Θεσσαλονίκης για ένα έτος, επιφορτισμένος με τη διάγνωση, τη θεραπεία και την παρακολούθηση των υπερτασικών ασθενών.",
+  },
+  {
+    years: "2009",
+    title: "Βιβλίο «Αρτηριακή Υπέρταση»",
+    text: "Κυκλοφορεί το πρώτο του βιβλίο, «Αρτηριακή Υπέρταση», από τις εκδόσεις Ζανδές.",
+  },
+  {
+    years: "2009–2011",
+    title: "Κινέζικος Βελονισμός",
+    text: "Συνέχισε τις σπουδές του στον Κινέζικο Βελονισμό, όπου επί 3 χρόνια παρακολούθησε σειρά μετεκπαιδευτικών σεμιναρίων πάνω στον βελονισμό με την Παραδοσιακή Κινεζική Ιατρική (Π.Κ.Ι.), καθώς και τα δύο επίπεδα (Level I & II) πάνω στον Αισθητικό Βελονισμό, από τη διακεκριμένη καθηγήτρια βελονισμού Radha Thambirajah (MD Κίνα, BAcC).",
+  },
+  {
+    years: "2011–2012",
+    title: "Ωτοβελονισμός, νέα σειρά σεμιναρίων",
+    text: "Παρακολούθησε τη νέα σειρά μετεκπαιδευτικών σεμιναρίων από τον διακεκριμένο Ιταλό καθηγητή ωτοβελονισμού Giancarlo Bazzoni.",
+  },
+  {
+    years: "2018",
+    title: "Βιβλίο «Επείγουσα Ιατρική»",
+    text: "Κυκλοφορεί το βιβλίο «Επείγουσα Ιατρική», από τις εκδόσεις Ροτόντα.",
+  },
+  {
+    years: "2023",
+    title: "Βιβλίο «Παθολογία – Βασικές Γνώσεις στην Κλινική Πράξη»",
+    text: "Κυκλοφορεί το τρίτο του βιβλίο, «Παθολογία – Βασικές Γνώσεις στην Κλινική Πράξη», από τις εκδόσεις Ροτόντα.",
+    link: { href: "/vivlia/", label: "Τα βιβλία" },
+  },
+];
+
+const memberships = [
+  "Ελληνική Ιατρική Εταιρεία Βελονισμού",
+  "International Postgraduate Center of Acupuncture",
+  "Ελληνική Ιατρική Εταιρεία Παχυσαρκίας",
+  "Ελληνικό Ίδρυμα Οστεοπόρωσης (ΕΛ.Ι.ΟΣ.)",
+  "Διεθνής Ιατρική Εταιρεία Προηγμένης Ομοιοπαθητικής",
+];
+
+const site = Astro.site!;
+const photoLd = await getImage({ src: photo, width: 600, format: "jpg" });
+const person = {
+  ...personJsonLd(site),
+  image: new URL(photoLd.src, site).href,
+  birthPlace: { "@type": "Place", name: "Τρίκαλα" },
+  hasCredential: { "@type": "EducationalOccupationalCredential", credentialCategory: "Τίτλος Ειδικότητας Παθολόγου", dateCreated: "1999-12-16" },
+  knowsAbout: ["Παθολογία", "Βελονισμός", "Ωτοβελονισμός", "Παραδοσιακή Κινεζική Ιατρική", "Αρτηριακή υπέρταση", "Παχυσαρκία", "Οστεοπόρωση"],
+  memberOf: memberships.map((name) => ({ "@type": "Organization", name })),
+};
+---
+
+<BaseLayout
+  title="Βιογραφικό: Dr. Παναγιώτης Αναγνωστόπουλος, Παθολόγος"
+  description="Βιογραφικό του Dr. Παναγιώτη Αναγνωστόπουλου, Ειδικού Παθολόγου–Βελονιστή στα Τρίκαλα: σπουδές στο ΑΠΘ, ειδικότητα, εκπαίδευση στον βελονισμό, βιβλία."
+  jsonLd={[
+    person,
+    breadcrumbJsonLd(site, [
+      { name: "Αρχική", path: "/" },
+      { name: "Βιογραφικό", path: "/viografiko/" },
+    ]),
+  ]}
+>
+  <PageHeader
+    title="Βιογραφικό"
+    lead={`${DOCTOR.honorific} ${DOCTOR.name}, ${DOCTOR.specialty}. Σπουδές, εξειδίκευση και επιστημονική δραστηριότητα.`}
+  />
+
+  <div class="mx-auto grid max-w-7xl gap-12 px-5 pt-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-20 lg:px-8">
+    <aside class="lg:order-last">
+      <figure class="lg:sticky lg:top-28">
+        <Image
+          src={photo}
+          alt={`Πορτρέτο του ${DOCTOR.honorific} ${DOCTOR.name}`}
+          widths={[200, 288, 400, 576]}
+          sizes="(min-width: 1024px) 288px, 200px"
+          class="w-[200px] rounded-lg bg-white object-cover lg:w-full"
+          loading="eager"
+        />
+        <figcaption class="mt-4">
+          <span class="block font-display text-xl text-ink">{DOCTOR.honorific} {DOCTOR.name}</span>
+          <span class="mt-1 block text-ink-muted">{DOCTOR.specialty}</span>
+        </figcaption>
+      </figure>
+    </aside>
+
+    <div class="min-w-0">
+      <section aria-labelledby="poreia">
+        <h2 id="poreia" class="font-display text-4xl text-ink">Σπουδές και πορεία</h2>
+        <ol class="timeline relative mt-10 max-w-3xl">
+          {
+            steps.map((s) => (
+              <li class="relative grid pb-10 pl-9 last:pb-0 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-x-8 sm:pl-0">
+                <span aria-hidden="true" class:list={["point", s.years ? "is-dated" : "is-undated"]} />
+                <p class="pt-0.5 font-medium text-jade-deep tabular-nums sm:text-right">{s.years ?? ""}</p>
+                <div class="sm:col-start-2">
+                  <h3 class="font-display text-2xl leading-snug text-ink">{s.title}</h3>
+                  <p class="mt-2 max-w-[65ch] text-ink-muted text-pretty">{s.text}</p>
+                  {s.link && (
+                    <a href={url(s.link.href)} class="mt-2 inline-flex min-h-11 items-center font-medium text-jade-deep underline underline-offset-4 hover:decoration-2">
+                      {s.link.label}
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section aria-labelledby="endiaferonta" class="mt-20 max-w-3xl">
+        <h2 id="endiaferonta" class="font-display text-4xl text-ink">Επιστημονική δραστηριότητα</h2>
+        <p class="mt-5 text-lg text-pretty">
+          Έχει συμμετάσχει σε πολλά συνέδρια και επιστημονικές εργασίες. Από τις επιστημονικές δραστηριότητες του ιατρού, πέραν του
+          βελονισμού, επισημαίνεται κυρίως η ενασχόλησή του με την <a href={url("/paxysarkia/")} class="text-jade-deep underline underline-offset-4 hover:decoration-2"
+            >Παχυσαρκία–Διατροφή</a
+          >, την <a href={url("/arteriaki-ypertasi/")} class="text-jade-deep underline underline-offset-4 hover:decoration-2">Αρτηριακή Υπέρταση</a> και την Οστεοπόρωση.
+        </p>
+      </section>
+
+      <section aria-labelledby="melos" class="mt-16 max-w-3xl">
+        <h2 id="melos" class="font-display text-4xl text-ink">Είναι μέλος</h2>
+        <ul class="mt-6 divide-y divide-mist border-y border-mist">
+          {memberships.map((m) => <li class="py-3 text-lg">{m}</li>)}
+        </ul>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  /* The meridian as a timeline: one jade line, an acupoint per step.
+     Dated steps get a filled point; undated ones a hollow point. */
+  .timeline {
+    --rail: 0.4rem;
+  }
+  @media (min-width: 640px) {
+    .timeline {
+      --rail: 8rem;
+    }
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    top: 0.6rem;
+    bottom: 0.6rem;
+    left: calc(var(--rail) - 0.75px);
+    width: 1.5px;
+    background: var(--color-jade);
+  }
+  .point {
+    position: absolute;
+    top: 0.45rem;
+    left: calc(var(--rail) - 6px);
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    box-shadow: 0 0 0 4px var(--color-paper);
+  }
+  .point.is-dated {
+    background: var(--color-acupoint);
+  }
+  .point.is-undated {
+    background: var(--color-paper);
+    border: 1.5px solid var(--color-jade);
+  }
+</style>

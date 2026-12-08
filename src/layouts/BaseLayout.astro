@@ -1,0 +1,73 @@
+---
+import "@/styles/global.css";
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+import SiteHeader from "@/components/SiteHeader.astro";
+import Footer from "@/components/Footer.astro";
+import MobileActionBar from "@/components/MobileActionBar.astro";
+import { SHOWCASE, SITE_NAME, DOCTOR } from "@/lib/site";
+import { physicianJsonLd } from "@/lib/schema";
+import portrait from "@/assets/site/portrait.jpg";
+
+interface Props {
+  /** Full <title>; keep 50–60 chars. */
+  title: string;
+  /** Meta description; keep 150–160 chars. */
+  description: string;
+  /** Open Graph image (defaults to the doctor's portrait). */
+  image?: ImageMetadata;
+  ogType?: "website" | "article";
+  /** Extra JSON-LD objects for this page. */
+  jsonLd?: object[];
+  /** Include the Physician JSON-LD (home + contact pages). */
+  physician?: boolean;
+}
+
+const { title, description, image = portrait, ogType = "website", jsonLd = [], physician = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = await getImage({ src: image, width: 1200, format: "jpg" });
+const ogUrl = new URL(og.src, Astro.site).href;
+const ld = [...(physician ? [physicianJsonLd(Astro.site!, ogUrl)] : []), ...jsonLd];
+---
+
+<!doctype html>
+<html lang="el">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {SHOWCASE && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#f6f8f7" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+    <link rel="sitemap" href={`${import.meta.env.BASE_URL}sitemap-index.xml`} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="el_GR" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:alt" content={`${DOCTOR.honorific} ${DOCTOR.name}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {ld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-dvh flex-col pb-[calc(4.25rem+env(safe-area-inset-bottom))] lg:pb-0">
+    <a
+      href="#main"
+      class="sr-only z-[60] rounded bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >Μετάβαση στο περιεχόμενο</a
+    >
+    <SiteHeader />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <MobileActionBar />
+  </body>
+</html>

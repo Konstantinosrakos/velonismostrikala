@@ -1,0 +1,28 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import { SHOWCASE, SPECIALTIES, url } from "@/lib/site";
+
+const link = "inline-flex min-h-11 items-center text-lg text-jade-deep underline underline-offset-4 hover:decoration-2";
+---
+
+<BaseLayout
+  title="Η σελίδα δεν βρέθηκε | Βελονισμός Τρίκαλα, Αναγνωστόπουλος"
+  description="Η σελίδα που ζητήσατε δεν υπάρχει ή μεταφέρθηκε. Επιστρέψτε στην αρχική σελίδα ή δείτε βελονισμό, αρτηριακή υπέρταση, παχυσαρκία και τα στοιχεία επικοινωνίας."
+>
+  {!SHOWCASE && <meta slot="head" name="robots" content="noindex" />}
+  <PageHeader
+    title="Η σελίδα δεν βρέθηκε"
+    lead="Η σελίδα που ζητήσατε δεν υπάρχει ή έχει μεταφερθεί σε νέα διεύθυνση, μετά την ανανέωση του ιστότοπου."
+  />
+  <div class="mx-auto max-w-7xl px-5 pt-10 lg:px-8">
+    <nav aria-labelledby="nf-links" class="max-w-2xl">
+      <h2 id="nf-links" class="font-display text-3xl text-ink">Ίσως ψάχνατε</h2>
+      <ul class="mt-4 divide-y divide-mist border-y border-mist">
+        <li class="py-1"><a href={url("/")} class={link}>Αρχική σελίδα</a></li>
+        {SPECIALTIES.map((s) => <li class="py-1"><a href={url(s.href)} class={link}>{s.label}</a></li>)}
+        <li class="py-1"><a href={url("/iatreio-epikoinonia/")} class={link}>Ιατρείο & Επικοινωνία</a></li>
+      </ul>
+    </nav>
+  </div>
+</BaseLayout>
