@@ -1,0 +1,100 @@
+---
+/**
+ * Decorative flow lines for indigo surfaces: a family of gold contour curves,
+ * like the meridian lines on an acupuncture chart, with a few acupoints on them.
+ * They draw in once on load; nothing loops or reacts to scrolling.
+ */
+interface Props {
+  class?: string;
+  /** Number of curves. */
+  lines?: number;
+  /** Mirror horizontally, so two surfaces on one page don't repeat. */
+  flip?: boolean;
+  /** Pin the curves to the bottom edge, for short, wide surfaces. */
+  bottom?: boolean;
+}
+const { class: className, lines = 7, flip = false, bottom = false } = Astro.props;
+
+type P = [number, number];
+const curve = (k: number) => {
+  // a tight bundle low on the left that fans out as it rises to the right
+  const p0: P = [-40, 742 + k * 9];
+  const c1: P = [360, 712 + k * 5];
+  const c2: P = [640, 700 - k * 2];
+  const p1: P = [980, 680 - k * 8];
+  const c3: P = [1300, 650 - k * 30];
+  const p2: P = [1500, 610 - k * 36];
+  return { p0, c1, c2, p1, c3, p2, d: `M${p0} C${c1} ${c2} ${p1} S${c3} ${p2}` };
+};
+const bez = (a: P, b: P, c: P, d: P, t: number): P => {
+  const u = 1 - t;
+  return [0, 1].map((i) => u ** 3 * a[i] + 3 * u * u * t * b[i] + 3 * u * t * t * c[i] + t ** 3 * d[i]) as P;
+};
+const paths = Array.from({ length: lines }, (_, k) => curve(k));
+// acupoints sit exactly on the curves
+const points = [
+  { k: 2, t: 0.55 },
+  { k: 4, t: 0.9 },
+  { k: 6, t: 0.25 },
+].filter((p) => p.k < lines).map(({ k, t }, i) => {
+  const c = paths[k];
+  return { at: bez(c.p0, c.c1, c.c2, c.p1, t), i };
+});
+---
+
+<svg
+  aria-hidden="true"
+  focusable="false"
+  class:list={["flow-lines pointer-events-none", className]}
+  viewBox="0 0 1440 800"
+  preserveAspectRatio={bottom ? "xMidYMax slice" : "xMidYMid slice"}
+>
+  <g transform={flip ? "translate(1440 0) scale(-1 1)" : undefined}>
+    {
+      paths.map((p, k) => (
+        <path
+          d={p.d}
+          pathLength="1"
+          fill="none"
+          stroke="var(--color-acupoint)"
+          stroke-width="1.2"
+          vector-effect="non-scaling-stroke"
+          style={`--k:${k}; opacity:${(0.5 - k * 0.045).toFixed(2)}`}
+        />
+      ))
+    }
+    {points.map((p) => <circle cx={p.at[0]} cy={p.at[1]} r="5" fill="var(--color-acupoint)" style={`--k:${p.i}`} />)}
+  </g>
+</svg>
+
+<style>
+  .flow-lines path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: flow-draw 1.8s cubic-bezier(0.33, 1, 0.68, 1) both;
+    animation-delay: calc(0.1s + var(--k) * 0.09s);
+  }
+  .flow-lines circle {
+    animation: flow-point 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(1.2s + var(--k) * 0.15s);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @keyframes flow-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes flow-point {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flow-lines path,
+    .flow-lines circle {
+      animation: none;
+    }
+  }
+</style>

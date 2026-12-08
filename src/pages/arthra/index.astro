@@ -35,7 +35,7 @@ const slug = (c: string) => CATEGORY_SLUG[c] ?? c.toLowerCase().replace(/\s+/g, 
         {
           categories.map((c) => (
             <li>
-              <a href={`#${slug(c)}`} class="inline-flex h-11 items-center rounded-full border border-mist bg-white px-4 text-sm hover:border-indigo">
+              <a href={`#${slug(c)}`} class="press inline-flex h-11 items-center rounded-full border border-white/35 bg-white/5 px-4 text-sm text-white hover:border-acupoint hover:bg-white/10">
                 {c}
               </a>
             </li>
@@ -45,7 +45,7 @@ const slug = (c: string) => CATEGORY_SLUG[c] ?? c.toLowerCase().replace(/\s+/g, 
     </nav>
   </PageHeader>
 
-  <div class="mx-auto max-w-7xl space-y-16 px-5 pt-14 lg:px-8">
+  <div class="mx-auto max-w-page space-y-16 px-5 pt-14 lg:px-8">
     {
       categories.map((c) => (
         <section aria-labelledby={slug(c)}>

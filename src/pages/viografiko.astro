@@ -4,7 +4,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHeader from "@/components/PageHeader.astro";
 import { breadcrumbJsonLd, personJsonLd } from "@/lib/schema";
 import { DOCTOR, url } from "@/lib/site";
-import photo from "@/assets/content/viografiko/01.jpg";
+import photo from "@/assets/site/portrait.jpg";
 
 /** Merged from the "Βιογραφικό" and the orphan "Πλήρες Βιογραφικό" pages, in the doctor's wording. */
 type Step = { years?: string; title: string; text: string; link?: { href: string; label: string } };
@@ -80,7 +80,7 @@ const memberships = [
 ];
 
 const site = Astro.site!;
-const photoLd = await getImage({ src: photo, width: 600, format: "jpg" });
+const photoLd = await getImage({ src: photo, width: 482, format: "jpg" });
 const person = {
   ...personJsonLd(site),
   image: new URL(photoLd.src, site).href,
@@ -107,15 +107,15 @@ const person = {
     lead={`${DOCTOR.honorific} ${DOCTOR.name}, ${DOCTOR.specialty}. Σπουδές, εξειδίκευση και επιστημονική δραστηριότητα.`}
   />
 
-  <div class="mx-auto grid max-w-7xl gap-12 px-5 pt-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-20 lg:px-8">
+  <div class="mx-auto grid max-w-page gap-12 px-5 pt-12 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16 lg:px-8">
     <aside class="lg:order-last">
-      <figure class="lg:sticky lg:top-28">
+      <figure>
         <Image
           src={photo}
-          alt={`Πορτρέτο του ${DOCTOR.honorific} ${DOCTOR.name}`}
-          widths={[200, 288, 400, 576]}
-          sizes="(min-width: 1024px) 288px, 200px"
-          class="w-[200px] rounded-lg bg-white object-cover lg:w-full"
+          alt={`${DOCTOR.honorific} ${DOCTOR.name}, με ιατρική μπλούζα στο ιατρείο`}
+          widths={[200, 288, 400, 482]}
+          sizes="(min-width: 1024px) 240px, 200px"
+          class="aspect-[4/5] w-[200px] rounded-lg object-cover object-top lg:w-full"
           loading="eager"
         />
         <figcaption class="mt-4">

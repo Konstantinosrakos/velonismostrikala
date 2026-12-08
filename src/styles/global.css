@@ -33,6 +33,9 @@
      Shared by .prose-med, cover images, AuthorBox and ContactStrip (max-w-prose-med). */
   --container-prose-med: 40.5rem;
 
+  /* Inner pages: header band and content share one centred width (max-w-page) */
+  --container-page: 64rem;
+
   /* Motion: drawers come from their edge on a soft exponential curve */
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --animate-sheet-in-right: sheet-in-right 300ms var(--ease-drawer) both;
