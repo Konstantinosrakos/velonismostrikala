@@ -10,11 +10,11 @@ interface Props {
 const { updated, reviewed } = Astro.props;
 ---
 
-<aside class="mt-14 flex max-w-[68ch] gap-4 rounded-lg border border-mist bg-white p-5" aria-label="Συντάκτης">
+<aside class="mt-14 flex max-w-prose-med gap-4 rounded-lg border border-mist bg-white p-5" aria-label="Συντάκτης">
   <Image src={portrait} alt="" width={72} height={72} class="size-16 shrink-0 rounded-full object-cover object-top" />
   <div class="min-w-0 text-[0.95rem]">
     <p>
-      Συντάκτης:
+      Συντάκτης:{" "}
       <a class="font-medium text-jade-deep underline-offset-4 hover:underline" href={url("/viografiko/")}>
         {DOCTOR.honorific} {DOCTOR.name}</a
       >

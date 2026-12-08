@@ -14,7 +14,7 @@ type Props = {
 };
 
 const ctrl =
-  "inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-colors hover:bg-white/10 disabled:opacity-40";
+  "inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-white/30 text-white press hover:bg-white/10 disabled:opacity-40";
 
 /** Consecutive photos with the same caption form one room. */
 function groupByCaption(photos: GalleryPhoto[]) {

@@ -13,7 +13,7 @@ const { class: className = "" } = Astro.props;
 const address = `${CLINIC.street}, ${CLINIC.city} ${CLINIC.postalCode}`;
 const embedSrc = `https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`;
 const btn =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 font-medium transition-colors";
+  "press inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 font-medium";
 ---
 
 <div class:list={["map-facade overflow-hidden rounded-lg border border-mist bg-white", className]} data-map-facade>

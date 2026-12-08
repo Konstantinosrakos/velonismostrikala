@@ -9,6 +9,16 @@ import { url } from "@/lib/site";
 const all = (await getCollection("articles")).sort((a, b) => a.data.order - b.data.order);
 const categories = [...new Set(all.map((a) => a.data.category))];
 const site = Astro.site!;
+
+// Latin slugs for the section ids: Greek with spaces breaks id and aria-labelledby
+const CATEGORY_SLUG: Record<string, string> = {
+  Βελονισμός: "velonismos",
+  Κάπνισμα: "kapnisma",
+  Παχυσαρκία: "paxysarkia",
+  Ιστορία: "istoria",
+  "Κινεζική Ιατρική": "kineziki-iatriki",
+};
+const slug = (c: string) => CATEGORY_SLUG[c] ?? c.toLowerCase().replace(/\s+/g, "-");
 ---
 
 <BaseLayout
@@ -25,7 +35,7 @@ const site = Astro.site!;
         {
           categories.map((c) => (
             <li>
-              <a href={`#${encodeURIComponent(c)}`} class="inline-flex h-10 items-center rounded-full border border-mist bg-white px-4 text-sm hover:border-jade">
+              <a href={`#${slug(c)}`} class="inline-flex h-11 items-center rounded-full border border-mist bg-white px-4 text-sm hover:border-jade">
                 {c}
               </a>
             </li>
@@ -38,8 +48,8 @@ const site = Astro.site!;
   <div class="mx-auto max-w-7xl space-y-16 px-5 pt-14 lg:px-8">
     {
       categories.map((c) => (
-        <section aria-labelledby={c}>
-          <h2 id={c} class="font-display text-3xl text-ink">
+        <section aria-labelledby={slug(c)}>
+          <h2 id={slug(c)} class="font-display text-3xl text-ink">
             {c}
           </h2>
           <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

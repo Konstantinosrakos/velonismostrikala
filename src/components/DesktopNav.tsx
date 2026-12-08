@@ -32,7 +32,7 @@ export default function DesktopNav({ primary, more, dividerAfter }: { primary: L
           >
             Περισσότερα
           </NavigationMenuTrigger>
-          <NavigationMenuContent className="right-0 left-auto">
+          <NavigationMenuContent className="right-0 left-auto origin-top-right">
             <ul className="w-56 p-1">
               {more.map((l) => (
                 <li key={l.href}>

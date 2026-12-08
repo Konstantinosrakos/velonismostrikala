@@ -24,7 +24,63 @@
   --font-body: "Commissioner Variable", system-ui, sans-serif;
 
   --text-display: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
-  --text-display--line-height: 1.05;
+  --text-display--line-height: 1.1;
+
+  /* Reading measure: 36em of the 1.125rem prose text (≈ 66–70 Greek characters).
+     Shared by .prose-med, cover images, AuthorBox and ContactStrip (max-w-prose-med). */
+  --container-prose-med: 40.5rem;
+
+  /* Motion: drawers come from their edge on a soft exponential curve */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-sheet-in-right: sheet-in-right 300ms var(--ease-drawer) both;
+  --animate-sheet-out-right: sheet-out-right 200ms var(--ease-drawer) both;
+  --animate-sheet-in-left: sheet-in-left 300ms var(--ease-drawer) both;
+  --animate-sheet-out-left: sheet-out-left 200ms var(--ease-drawer) both;
+  --animate-fade-in: fade-in 200ms ease-out both;
+  --animate-fade-out: fade-out 150ms ease-out both;
+
+  @keyframes sheet-in-right {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes sheet-out-right {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes sheet-in-left {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes sheet-out-left {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
 }
 
 @theme inline {
@@ -115,13 +171,50 @@
   }
 }
 
+/* Press feedback for buttons and CTA links: a quick, subtle squeeze.
+   Carries its own colour transitions, so don't combine with transition-colors. */
+@utility press {
+  transition-property: color, background-color, border-color, text-decoration-color, scale;
+  transition-duration: 120ms;
+  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  &:active {
+    scale: 0.97;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:active {
+      scale: none;
+    }
+  }
+}
+
+/* Accordions with force-mounted panels (content stays in the server HTML).
+   Before hydration a closed panel is display:none. After hydration it collapses
+   to height 0 instead, so accordion-up can play; visibility flips only once the
+   200ms close has finished, keeping closed text out of the tab order and away
+   from screen readers. */
+@layer components {
+  [data-slot="accordion"]:not([data-hydrated]) [data-slot="accordion-content"][data-state="closed"] {
+    display: none;
+  }
+  [data-slot="accordion"][data-hydrated] [data-slot="accordion-content"][data-state="closed"] {
+    height: 0;
+    visibility: hidden;
+    transition: visibility 0s linear 200ms;
+  }
+}
+
 /* Long-form medical text from the content collections */
 @layer components {
   .prose-med {
-    max-width: 68ch;
+    /* 36em ≈ 66–70 Greek characters; ch is measured from a wide "0" */
+    max-width: 36em; /* = var(--container-prose-med) at 1.125rem */
     color: var(--color-ink);
     font-size: 1.125rem;
     line-height: 1.7;
+  }
+  .prose-med p,
+  .prose-med li {
+    text-wrap: pretty;
   }
   .prose-med > * + * {
     margin-top: 1.1em;
@@ -172,7 +265,8 @@
     width: 0.38em;
     height: 0.38em;
     border-radius: 999px;
-    background: var(--color-acupoint);
+    /* Acupoint red is reserved for meridian points, current markers and focus */
+    background: var(--color-jade);
   }
   .prose-med ol {
     list-style: decimal;

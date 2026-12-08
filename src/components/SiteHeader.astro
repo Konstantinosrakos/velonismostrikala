@@ -23,7 +23,7 @@ const more = NAV.filter((n) => !PRIMARY_EXTRA.includes(n.href)).map(link);
         <circle cx="14" cy="19" r="2.2" fill="none" stroke="var(--color-jade)" stroke-width="1.5"></circle>
       </svg>
       <span class="min-w-0 leading-tight">
-        <span class="block truncate font-display text-xl text-ink">{DOCTOR.honorific} {DOCTOR.shortName}</span>
+        <span class="block truncate font-display text-lg text-ink sm:text-xl"><span class="hidden sm:inline">{DOCTOR.honorific} </span>{DOCTOR.shortName}</span>
         <span class="block truncate text-xs text-ink-muted">Παθολόγος – Βελονιστής · Τρίκαλα</span>
       </span>
     </a>

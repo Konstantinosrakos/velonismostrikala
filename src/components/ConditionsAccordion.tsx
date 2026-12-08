@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 export type ConditionGroup = {
@@ -9,15 +10,19 @@ export type ConditionGroup = {
 
 /**
  * Conditions grouped by body system (acupuncture hub).
- * Every panel is force-mounted and hidden with CSS while closed, so all the
- * condition names stay in the server-rendered HTML for search engines and
- * for readers without JavaScript (Ctrl+F still finds them once opened).
+ * Every panel is force-mounted, so all the condition names stay in the
+ * server-rendered HTML for search engines. Closed panels are display:none only
+ * until hydration; after that they collapse to height 0 (see global.css), so
+ * the closing animation can play.
  */
 export default function ConditionsAccordion({ groups }: { groups: ConditionGroup[] }) {
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
   return (
     <Accordion
       type="multiple"
-      className="mt-6 rounded-lg border border-mist bg-white [&_[data-slot=accordion-content][data-state=closed]]:hidden"
+      data-hydrated={hydrated ? "" : undefined}
+      className="mt-6 rounded-lg border border-mist bg-white"
     >
       {groups.map((g, i) => (
         <AccordionItem key={g.title} value={`group-${i}`} className="border-mist px-4 sm:px-5 [&_h3]:mt-0">

@@ -13,7 +13,7 @@ const items = Astro.props.headings.filter((h) => h.depth === 2);
       <p id="toc-title" class="mb-3 text-sm text-ink-muted">
         Σε αυτή τη σελίδα
       </p>
-      <ol class="relative border-l border-jade/60">
+      <ol class="relative ml-2 border-l border-jade/60">
         {items.map((h) => (
           <li class="relative">
             <span aria-hidden="true" class="point" />
@@ -70,7 +70,9 @@ const items = Astro.props.headings.filter((h) => h.depth === 2);
       if (!first) return;
       byId.forEach((li, id) => {
         li.classList.toggle("is-current", id === first.id);
-        li.querySelector("a")?.toggleAttribute("aria-current", id === first.id);
+        const a = li.querySelector("a");
+        if (id === first.id) a?.setAttribute("aria-current", "location");
+        else a?.removeAttribute("aria-current");
       });
     };
     const io = new IntersectionObserver(

@@ -1,7 +1,10 @@
-import { Menu } from "lucide-react";
+import { MapPin, Menu, Phone } from "lucide-react";
+import { CLINIC } from "@/lib/site";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetDescription } from "@/components/ui/sheet";
 
 type Link = { href: string; label: string; current: boolean };
+
+const contact = "press inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-3 text-base font-medium";
 
 export default function MobileNav({ links, specialtiesCount }: { links: Link[]; specialtiesCount: number }) {
   const specialties = links.slice(0, specialtiesCount);
@@ -9,16 +12,32 @@ export default function MobileNav({ links, specialtiesCount }: { links: Link[]; 
   return (
     <Sheet>
       <SheetTrigger
-        className="inline-flex h-11 items-center gap-2 rounded-md border border-mist bg-white px-3 text-sm font-medium text-ink hover:bg-mist-soft"
+        className="press inline-flex h-11 items-center gap-2 rounded-md border border-mist bg-white px-3 text-sm font-medium text-ink hover:bg-mist-soft"
         aria-label="Άνοιγμα μενού"
       >
         <Menu className="size-5" aria-hidden="true" />
         <span>Μενού</span>
       </SheetTrigger>
       <SheetContent side="right" className="w-[86vw] max-w-sm overscroll-contain bg-paper p-0">
-        <SheetHeader className="border-b border-mist px-6 py-5">
+        <SheetHeader className="gap-4 border-b border-mist px-6 pt-5 pb-5">
           <SheetTitle className="font-display text-2xl font-normal text-ink">Μενού</SheetTitle>
           <SheetDescription className="sr-only">Πλοήγηση στις σελίδες του ιατρείου</SheetDescription>
+          {/* Contact is one tap away from anywhere on the site */}
+          <div className="grid grid-cols-2 gap-2">
+            <a href={CLINIC.phoneHref} className={`${contact} bg-jade text-white hover:bg-jade-deep`}>
+              <Phone className="size-4" aria-hidden="true" />
+              Κλήση<span className="sr-only"> {CLINIC.phone}</span>
+            </a>
+            <a
+              href={CLINIC.mapsUrl}
+              target="_blank"
+              rel="noopener"
+              className={`${contact} border border-jade bg-white text-jade-deep hover:bg-mist-soft`}
+            >
+              <MapPin className="size-4" aria-hidden="true" />
+              Οδηγίες<span className="sr-only"> στο Google Maps (νέα καρτέλα)</span>
+            </a>
+          </div>
         </SheetHeader>
         <nav aria-label="Κύρια πλοήγηση" className="overflow-y-auto px-3 pb-8">
           <p className="px-3 pt-5 pb-2 text-sm text-ink-muted">Ειδικότητες</p>

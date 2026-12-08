@@ -1,0 +1,13 @@
+---
+/**
+ * Preload the Commissioner variable font (body and UI text) so it doesn't swap in late.
+ * Only the greek and latin subsets: the ones every page uses. These are the same files
+ * that @fontsource-variable/commissioner/wght.css references, so Vite emits one asset each.
+ * Slot into BaseLayout's <head>, before the stylesheet.
+ */
+import greek from "@fontsource-variable/commissioner/files/commissioner-greek-wght-normal.woff2?url";
+import latin from "@fontsource-variable/commissioner/files/commissioner-latin-wght-normal.woff2?url";
+---
+
+<link rel="preload" href={greek} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={latin} as="font" type="font/woff2" crossorigin />

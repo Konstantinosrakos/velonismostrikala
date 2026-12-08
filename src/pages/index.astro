@@ -6,8 +6,11 @@ import { CLINIC, DOCTOR, SPECIALTIES, url } from "@/lib/site";
 import { personJsonLd } from "@/lib/schema";
 import portrait from "@/assets/site/portrait.jpg";
 import room from "@/assets/content/fotografies/04.jpg";
+import desk from "@/assets/content/fotografies/07.jpg";
 
 const articles = (await getCollection("articles")).sort((a, b) => a.data.order - b.data.order).slice(0, 4);
+const btn =
+  "press inline-flex h-12 items-center justify-center gap-2 rounded-md px-5 font-medium";
 ---
 
 <BaseLayout
@@ -16,129 +19,206 @@ const articles = (await getCollection("articles")).sort((a, b) => a.data.order -
   physician
   jsonLd={[personJsonLd(Astro.site!)]}
 >
-  <!-- Hero: who, what, how to reach -->
-  <section class="mx-auto grid max-w-7xl items-end gap-10 px-5 pt-10 pb-16 md:grid-cols-[minmax(0,1fr)_auto] lg:px-8 lg:pt-16 lg:pb-24">
-    <div class="max-w-3xl">
-      <p class="text-lg text-jade-deep">{DOCTOR.specialty} στα Τρίκαλα</p>
-      <h1 class="mt-3 font-display text-display text-ink">
+  <!-- Hero: the meridian runs from the doctor, through the three specialties, to the clinic. -->
+  <section
+    aria-labelledby="hero-title"
+    class="mx-auto grid max-w-7xl gap-x-16 gap-y-10 px-5 pt-7 pb-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)] lg:px-8 lg:pt-14 lg:pb-24"
+  >
+    <div class="min-w-0">
+      <h1 id="hero-title" class="font-display text-display text-ink">
         {DOCTOR.honorific} Παναγιώτης<br />Αναγνωστόπουλος
       </h1>
-      <p class="mt-6 max-w-xl text-lg text-ink-muted text-pretty">
-        Παθολόγος με εξειδίκευση στον ιατρικό και τον κινεζικό βελονισμό, στην αρτηριακή υπέρταση και στην παχυσαρκία.
-        Το ιατρείο βρίσκεται στη Μιαούλη 31, στο κέντρο των Τρικάλων.
-      </p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a
-          href={CLINIC.phoneHref}
-          class="inline-flex h-12 items-center rounded-md bg-jade px-6 font-medium text-white transition-colors hover:bg-jade-deep"
-          >Κλήση στο {CLINIC.phone}</a
-        >
-        <a
-          href={url("/iatreio-epikoinonia/")}
-          class="inline-flex h-12 items-center rounded-md border border-jade px-6 font-medium text-jade-deep transition-colors hover:bg-mist-soft"
-          >Ιατρείο & επικοινωνία</a
-        >
+      <div class="mt-4 flex items-center gap-4">
+        <Image
+          src={portrait}
+          alt={`${DOCTOR.honorific} ${DOCTOR.name}`}
+          widths={[64, 128]}
+          sizes="64px"
+          class="size-16 shrink-0 rounded-full object-cover object-top lg:hidden"
+          loading="eager"
+        />
+        <p class="text-lg text-ink-muted">{DOCTOR.specialty}, Τρίκαλα</p>
       </div>
-    </div>
-    <Image
-      src={portrait}
-      alt={`${DOCTOR.honorific} ${DOCTOR.name} με ιατρική μπλούζα στο ιατρείο`}
-      widths={[240, 360, 482]}
-      sizes="(min-width: 768px) 300px, 60vw"
-      class="w-[60vw] max-w-[300px] rounded-lg object-cover md:w-[260px] lg:w-[300px]"
-      loading="eager"
-      fetchpriority="high"
-    />
-  </section>
 
-  <!-- The meridian: three specialties as acupoints on one line -->
-  <section aria-labelledby="specialties" class="border-y border-mist bg-white">
-    <div class="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24">
-      <h2 id="specialties" class="font-display text-4xl text-ink lg:text-5xl">Τομείς εξειδίκευσης</h2>
-      <ol class="meridian relative mt-12 ml-2 max-w-3xl">
+      <ol class="meridian relative mt-9 lg:mt-12" aria-label="Τομείς εξειδίκευσης και ιατρείο">
         {
           SPECIALTIES.map((s, i) => (
-            <li class="relative pb-12 pl-10 last:pb-0" style={`--i:${i}`}>
-              <span aria-hidden="true" class="acupoint absolute top-[0.55em] -left-[7px] size-[15px] rounded-full bg-acupoint ring-4 ring-white" />
-              <a href={url(s.href)} class="group block">
-                <span class="font-display text-3xl text-ink decoration-acupoint decoration-2 underline-offset-[0.3em] group-hover:underline lg:text-4xl">
+            <li class="seg relative pb-7 pl-9 lg:pb-9 lg:pl-11" style={`--i:${i}`}>
+              <span aria-hidden="true" class="acupoint" />
+              <a href={url(s.href)} class="group block rounded-sm">
+                <span class="font-display text-[1.75rem] leading-tight text-ink decoration-acupoint decoration-2 underline-offset-[0.28em] group-hover:underline lg:text-[2.1rem]">
                   {s.label}
                 </span>
-                <span class="mt-2 block max-w-xl text-ink-muted">{s.blurb}</span>
+                <span class="mt-1 block text-ink-muted">
+                  <span class="lg:hidden">{s.short}</span>
+                  <span class="hidden max-w-lg lg:inline">{s.blurb}</span>
+                </span>
               </a>
             </li>
           ))
         }
+        <li class="relative pl-9 lg:pl-11" style={`--i:${SPECIALTIES.length}`}>
+          <span aria-hidden="true" class="acupoint acupoint--clinic" />
+          <p class="font-medium text-ink">
+            <a href={CLINIC.mapsUrl} target="_blank" rel="noopener" class="underline-offset-4 hover:underline">
+              {CLINIC.street}, {CLINIC.city}
+            </a>
+          </p>
+          <p class="text-ink-muted">Ραντεβού κατόπιν τηλεφωνικής επικοινωνίας</p>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <a href={CLINIC.phoneHref} class={`${btn} bg-jade text-white hover:bg-jade-deep`}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"
+                ><path
+                  d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"
+                ></path></svg
+              >
+              Κλήση <span class="hidden sm:inline">{CLINIC.phone}</span>
+            </a>
+            <a
+              href={CLINIC.mapsUrl}
+              target="_blank"
+              rel="noopener"
+              class={`${btn} border border-jade bg-white text-jade-deep hover:bg-mist-soft`}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"
+                ><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg
+              >
+              Οδηγίες
+            </a>
+          </div>
+        </li>
       </ol>
     </div>
-  </section>
 
-  <!-- Articles + clinic -->
-  <section aria-labelledby="articles" class="mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:px-8">
-    <div>
-      <h2 id="articles" class="font-display text-4xl text-ink">Άρθρα για ασθενείς</h2>
-      <ul class="mt-8 divide-y divide-mist border-y border-mist">
-        {
-          articles.map((a) => (
-            <li>
-              <a href={url(`/arthra/${a.id}/`)} class="group block py-5">
-                <span class="text-sm text-jade-deep">{a.data.category}</span>
-                <span class="mt-1 block font-display text-2xl leading-snug text-ink group-hover:text-jade-deep">{a.data.title}</span>
-                {a.data.description && <span class="mt-1 line-clamp-2 block text-ink-muted">{a.data.description}</span>}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-      <a href={url("/arthra/")} class="mt-6 inline-block font-medium text-jade-deep underline underline-offset-4 hover:decoration-2"
-        >Όλα τα άρθρα</a
-      >
-    </div>
-    <figure class="self-start">
+    <!-- Desktop: the face and the room fill the right column -->
+    <div class="hidden lg:flex lg:flex-col lg:items-end lg:gap-6">
       <Image
-        src={room}
-        alt="Η αίθουσα θεραπευτικού βελονισμού του ιατρείου, με δύο κρεβάτια θεραπείας και χάρτες βελονισμού στους τοίχους"
-        widths={[480, 768, 1100]}
-        sizes="(min-width: 1024px) 40vw, 100vw"
-        class="aspect-[4/3] w-full rounded-lg object-cover"
+        src={portrait}
+        alt={`${DOCTOR.honorific} ${DOCTOR.name}, με ιατρική μπλούζα στο ιατρείο`}
+        widths={[240, 480]}
+        sizes="240px"
+        class="aspect-[4/5] w-[240px] rounded-lg object-cover object-top"
+        loading="eager"
+        fetchpriority="high"
       />
-      <figcaption class="mt-3 text-ink-muted">
-        Η αίθουσα βελονισμού. <a class="text-jade-deep underline underline-offset-4" href={url("/fotografies/")}>Δείτε φωτογραφίες του ιατρείου</a>
-      </figcaption>
-    </figure>
+      <figure class="w-full">
+        <Image
+          src={room}
+          alt="Η αίθουσα θεραπευτικού βελονισμού, με δύο κρεβάτια θεραπείας και χάρτες βελονισμού στους τοίχους"
+          widths={[432, 864]}
+          sizes="27rem"
+          class="aspect-[4/3] w-full rounded-lg object-cover"
+          loading="eager"
+        />
+        <figcaption class="mt-2 text-sm text-ink-muted">Η αίθουσα βελονισμού του ιατρείου</figcaption>
+      </figure>
+    </div>
   </section>
 
-  <!-- Contact -->
-  <section aria-labelledby="contact" class="mx-auto max-w-7xl px-5 lg:px-8">
+  <!-- Articles + the doctor at work -->
+  <section aria-labelledby="articles" class="border-t border-mist bg-white">
+    <div class="mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:px-8">
+      <div>
+        <h2 id="articles" class="font-display text-4xl text-ink">Άρθρα για ασθενείς</h2>
+        <ul class="mt-8 divide-y divide-mist border-y border-mist">
+          {
+            articles.map((a) => (
+              <li>
+                <a href={url(`/arthra/${a.id}/`)} class="group block py-5">
+                  <span class="text-sm text-jade-deep">{a.data.category}</span>
+                  <span class="mt-1 block font-display text-2xl leading-snug text-ink group-hover:text-jade-deep">{a.data.title}</span>
+                  {a.data.description && <span class="mt-1 line-clamp-2 block text-ink-muted">{a.data.description}</span>}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <a
+          href={url("/arthra/")}
+          class="mt-6 inline-flex min-h-11 items-center font-medium text-jade-deep underline underline-offset-4 hover:decoration-2">Όλα τα άρθρα</a
+        >
+      </div>
+      <figure class="self-start">
+        <Image
+          src={desk}
+          alt="Ο γιατρός στο γραφείο του ιατρείου, με ιατρική μπλούζα, συμπληρώνει έγγραφα μπροστά από βιβλιοθήκη"
+          widths={[480, 768, 1100]}
+          sizes="(min-width: 1024px) 40vw, 100vw"
+          class="aspect-[4/3] w-full rounded-lg object-cover"
+        />
+        <figcaption class="mt-3 text-ink-muted">
+          Το γραφείο του ιατρείου. <a class="text-jade-deep underline underline-offset-4" href={url("/fotografies/")}
+            >Δείτε φωτογραφίες του ιατρείου</a
+          >
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Appointment -->
+  <section aria-labelledby="contact" class="mx-auto mt-20 max-w-7xl px-5 lg:px-8">
     <div class="grid gap-8 rounded-xl bg-jade p-8 text-white md:grid-cols-[1fr_auto] md:items-end lg:p-12">
       <div>
         <h2 id="contact" class="font-display text-4xl">Ραντεβού</h2>
-        <p class="mt-4 max-w-xl text-white/85">Κλείστε ραντεβού τηλεφωνικά. Το ιατρείο βρίσκεται στη {CLINIC.street}, {CLINIC.city} {CLINIC.postalCode}.</p>
+        <p class="mt-4 max-w-xl text-white/90">
+          Κλείστε ραντεβού τηλεφωνικά. Το ιατρείο βρίσκεται στη {CLINIC.street}, {CLINIC.city}
+          {CLINIC.postalCode}.
+        </p>
       </div>
-      <div class="flex flex-col gap-3 sm:flex-row">
-        <a href={CLINIC.phoneHref} class="inline-flex h-12 items-center justify-center rounded-md bg-white px-6 font-medium text-jade-deep hover:bg-mist-soft">{CLINIC.phone}</a>
-        <a href={CLINIC.mobileHref} class="inline-flex h-12 items-center justify-center rounded-md border border-white/60 px-6 font-medium hover:bg-white/10">{CLINIC.mobile}</a>
+      <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a href={CLINIC.phoneHref} class={`${btn} bg-white text-jade-deep hover:bg-mist-soft`}>
+          <span class="text-sm font-normal text-ink-muted">Σταθερό</span>
+          {CLINIC.phone}
+        </a>
+        <a href={CLINIC.mobileHref} class={`${btn} border border-white/70 hover:bg-white/10`}>
+          <span class="text-sm font-normal text-white/80">Κινητό</span>
+          {CLINIC.mobile}
+        </a>
+        <a href={CLINIC.mapsUrl} target="_blank" rel="noopener" class={`${btn} border border-white/70 hover:bg-white/10`}>Οδηγίες</a>
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  /* One orchestrated moment: the meridian draws down, the acupoints appear in order. */
-  .meridian::before {
+  /* The one authored moment: the meridian draws down, the points arrive in order. */
+  /* each segment runs from its point to the next one, drawn after its point lands */
+  .seg::after {
     content: "";
     position: absolute;
     left: 0;
-    top: 0.9em;
-    bottom: 0.9em;
+    top: 0.9rem;
+    height: 100%;
     width: 1.5px;
     background: var(--color-jade);
     transform-origin: top;
-    animation: draw 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: draw 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(0.42s + var(--i) * 0.22s);
   }
   .acupoint {
-    animation: point 0.35s ease-out both;
-    animation-delay: calc(0.25s + var(--i) * 0.28s);
+    position: absolute;
+    left: -6.5px;
+    top: 0.72rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    z-index: 1;
+    background: var(--color-acupoint);
+    box-shadow: 0 0 0 4px var(--color-paper);
+    animation: point 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(0.3s + var(--i) * 0.22s);
+  }
+  .acupoint--clinic {
+    top: 0.2rem;
+    left: -9.5px;
+    width: 20px;
+    height: 20px;
+    background: var(--color-paper);
+    box-shadow:
+      inset 0 0 0 2px var(--color-jade),
+      inset 0 0 0 6px var(--color-paper),
+      inset 0 0 0 10px var(--color-jade),
+      0 0 0 4px var(--color-paper);
   }
   @keyframes draw {
     from {
@@ -147,12 +227,12 @@ const articles = (await getCollection("articles")).sort((a, b) => a.data.order -
   }
   @keyframes point {
     from {
-      transform: scale(0);
+      transform: scale(0.6);
       opacity: 0;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .meridian::before,
+    .seg::after,
     .acupoint {
       animation: none;
     }
